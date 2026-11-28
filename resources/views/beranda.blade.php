@@ -291,14 +291,7 @@
       <h2 style="margin:0">Galeri Desa</h2>
       <a href="{{ route('galeri') }}" class="btn btn-outline">Lihat Semua →</a>
     </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.75rem">
-      @foreach($galeri as $g)
-      <div class="reveal" style="border-radius:12px;overflow:hidden;aspect-ratio:4/3;background:var(--g2)">
-        <img src="{{ $g->url() }}" alt="{{ $g->caption ?? 'Galeri desa' }}"
-          style="width:100%;height:100%;object-fit:cover;display:block" loading="lazy">
-      </div>
-      @endforeach
-    </div>
+    <x-galeri-grid :items="$galeri" />
   </div>
 </section>
 @endif

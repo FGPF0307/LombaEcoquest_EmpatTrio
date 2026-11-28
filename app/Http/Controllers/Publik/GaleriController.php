@@ -9,9 +9,10 @@ class GaleriController extends Controller
 {
     public function index()
     {
-        $galeri   = Media::where('is_galeri', true)
+        // terbaru → terlama
+        $galeri   = Media::with('model')->where('is_galeri', true)
             ->when(request('kategori'), fn($q, $k) => $q->where('kategori_galeri', $k))
-            ->orderByDesc('created_at')->paginate(12);
+            ->orderByDesc('created_at')->orderByDesc('id')->paginate(12);
 
         $kategori = Media::where('is_galeri', true)->distinct()->pluck('kategori_galeri')->filter();
 

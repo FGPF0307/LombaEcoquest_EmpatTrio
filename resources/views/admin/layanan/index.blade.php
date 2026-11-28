@@ -13,7 +13,7 @@
         @forelse($layanan as $l)
         <tr>
             <td>{{ $l->nama }}</td>
-            <td>{{ $l->waktu }}</td>
+            <td>{{ $l->estimasi_waktu }}</td>
             <td>{{ $l->biaya ?: 'Gratis' }}</td>
             <td>
                 <a href="{{ route('admin.layanan.edit', $l->id) }}" class="btn btn-sm btn-outline">Edit</a>

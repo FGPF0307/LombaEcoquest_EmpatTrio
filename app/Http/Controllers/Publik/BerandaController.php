@@ -47,8 +47,8 @@ class BerandaController extends Controller
                                 ->with(['umkm', 'foto'])
                                 ->orderByDesc('is_featured')
                                 ->take(8)->get(),
-            'galeri'        => Media::where('is_galeri', true)
-                                ->orderByDesc('created_at')->take(6)->get(),
+            'galeri'        => Media::with('model')->where('is_galeri', true)
+                                ->orderByDesc('created_at')->orderByDesc('id')->take(8)->get(),
         ]);
     }
 }

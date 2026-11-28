@@ -109,22 +109,12 @@ class DatabaseSeeder extends Seeder
 
         // Statistik — data kependudukan dan wilayah
         Statistik::insert([
-            // Kependudukan — label harus match query BerandaController
-            ['kategori' => 'kependudukan', 'kelompok' => 'umum',    'label' => 'Total Penduduk',    'kolom' => '',       'nilai' => 6842,  'satuan' => 'jiwa',  'tahun' => 2026, 'urutan' => 1, 'created_at' => now(), 'updated_at' => now()],
-            ['kategori' => 'kependudukan', 'kelompok' => 'umum',    'label' => 'Kepala Keluarga',   'kolom' => '',       'nilai' => 1920,  'satuan' => 'KK',    'tahun' => 2026, 'urutan' => 2, 'created_at' => now(), 'updated_at' => now()],
-            ['kategori' => 'kependudukan', 'kelompok' => 'umum',    'label' => 'Laki-laki',         'kolom' => '',       'nilai' => 3498,  'satuan' => 'jiwa',  'tahun' => 2026, 'urutan' => 3, 'created_at' => now(), 'updated_at' => now()],
-            ['kategori' => 'kependudukan', 'kelompok' => 'umum',    'label' => 'Perempuan',         'kolom' => '',       'nilai' => 3344,  'satuan' => 'jiwa',  'tahun' => 2026, 'urutan' => 4, 'created_at' => now(), 'updated_at' => now()],
+            // Kependudukan & Agama → lihat StatistikPendudukSeeder (dipanggil di bawah)
             // Wilayah (Poin B)
             ['kategori' => 'wilayah',      'kelompok' => 'umum',    'label' => 'Luas Wilayah',      'kolom' => '',       'nilai' => 184.5, 'satuan' => 'Ha',    'tahun' => 2026, 'urutan' => 1, 'created_at' => now(), 'updated_at' => now()],
             ['kategori' => 'wilayah',      'kelompok' => 'umum',    'label' => 'Jumlah Dusun',      'kolom' => '',       'nilai' => 4,     'satuan' => 'Dusun', 'tahun' => 2026, 'urutan' => 2, 'created_at' => now(), 'updated_at' => now()],
             ['kategori' => 'wilayah',      'kelompok' => 'umum',    'label' => 'Jumlah RT',         'kolom' => '',       'nilai' => 18,    'satuan' => 'RT',    'tahun' => 2026, 'urutan' => 3, 'created_at' => now(), 'updated_at' => now()],
             ['kategori' => 'wilayah',      'kelompok' => 'umum',    'label' => 'Jumlah RW',         'kolom' => '',       'nilai' => 6,     'satuan' => 'RW',    'tahun' => 2026, 'urutan' => 4, 'created_at' => now(), 'updated_at' => now()],
-            // Agama (Poin D) — ditampilkan tabel netral, bukan grafis
-            ['kategori' => 'agama',        'kelompok' => 'agama',   'label' => 'Islam',             'kolom' => 'jumlah', 'nilai' => 4120,  'satuan' => 'jiwa',  'tahun' => 2026, 'urutan' => 1, 'created_at' => now(), 'updated_at' => now()],
-            ['kategori' => 'agama',        'kelompok' => 'agama',   'label' => 'Katolik',           'kolom' => 'jumlah', 'nilai' => 1480,  'satuan' => 'jiwa',  'tahun' => 2026, 'urutan' => 2, 'created_at' => now(), 'updated_at' => now()],
-            ['kategori' => 'agama',        'kelompok' => 'agama',   'label' => 'Protestan',         'kolom' => 'jumlah', 'nilai' => 1102,  'satuan' => 'jiwa',  'tahun' => 2026, 'urutan' => 3, 'created_at' => now(), 'updated_at' => now()],
-            ['kategori' => 'agama',        'kelompok' => 'agama',   'label' => 'Hindu',             'kolom' => 'jumlah', 'nilai' => 90,    'satuan' => 'jiwa',  'tahun' => 2026, 'urutan' => 4, 'created_at' => now(), 'updated_at' => now()],
-            ['kategori' => 'agama',        'kelompok' => 'agama',   'label' => 'Buddha',            'kolom' => 'jumlah', 'nilai' => 50,    'satuan' => 'jiwa',  'tahun' => 2026, 'urutan' => 5, 'created_at' => now(), 'updated_at' => now()],
             // Pendidikan (Poin E)
             ['kategori' => 'pendidikan',   'kelompok' => 'pendidikan','label' => 'Tidak/Belum Sekolah','kolom' => 'jumlah','nilai' => 620,  'satuan' => 'jiwa',  'tahun' => 2026, 'urutan' => 1, 'created_at' => now(), 'updated_at' => now()],
             ['kategori' => 'pendidikan',   'kelompok' => 'pendidikan','label' => 'SD/Sederajat',     'kolom' => 'jumlah', 'nilai' => 2140, 'satuan' => 'jiwa',  'tahun' => 2026, 'urutan' => 2, 'created_at' => now(), 'updated_at' => now()],
@@ -138,6 +128,7 @@ class DatabaseSeeder extends Seeder
             ['kategori' => 'pekerjaan',    'kelompok' => 'pekerjaan','label' => 'PNS/TNI/Polri',     'kolom' => 'jumlah', 'nilai' => 142,  'satuan' => 'jiwa',  'tahun' => 2026, 'urutan' => 4, 'created_at' => now(), 'updated_at' => now()],
             ['kategori' => 'pekerjaan',    'kelompok' => 'pekerjaan','label' => 'Lainnya',           'kolom' => 'jumlah', 'nilai' => 460,  'satuan' => 'jiwa',  'tahun' => 2026, 'urutan' => 5, 'created_at' => now(), 'updated_at' => now()],
         ]);
+        $this->call(StatistikPendudukSeeder::class);
 
         $apbdes = Apbdes::create(['tahun' => 2026, 'keterangan' => 'APBDes Desa Marga Mulya Tahun Anggaran 2026']);
 

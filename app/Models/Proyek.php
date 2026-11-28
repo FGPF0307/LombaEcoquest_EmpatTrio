@@ -10,7 +10,7 @@ class Proyek extends Model
     protected $fillable = [
         'apbdes_id', 'nama', 'slug', 'bidang', 'deskripsi', 'lokasi',
         'latitude', 'longitude', 'sumber_dana', 'anggaran', 'realisasi',
-        'pelaksana', 'tanggal_mulai', 'tanggal_selesai', 'status', 'progres',
+        'pelaksana', 'tanggal_mulai', 'tanggal_selesai', 'tahun', 'status', 'progres',
     ];
 
     protected $casts = ['tanggal_mulai' => 'date', 'tanggal_selesai' => 'date'];
