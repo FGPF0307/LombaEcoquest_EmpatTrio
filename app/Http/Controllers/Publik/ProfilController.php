@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Publik;
 use App\Http\Controllers\Controller;
 use App\Models\Aparat;
 use App\Models\BatasWilayah;
+use App\Models\Fasilitas;
 use App\Models\PengaturanDesa;
 use App\Models\PenggunaanLahan;
 use App\Models\RtRw;
@@ -19,6 +20,7 @@ class ProfilController extends Controller
             'rtrw'   => RtRw::orderBy('rw')->orderBy('rt')->get(),
             'lahan'  => PenggunaanLahan::orderBy('urutan')->get(),
             'batas'  => BatasWilayah::all(),
+            'fasilitas' => Fasilitas::with('media')->orderBy('kategori')->orderBy('nama')->get(),
         ]);
     }
 

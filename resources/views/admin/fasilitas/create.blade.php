@@ -20,6 +20,7 @@
                 <option value="ibadah">Ibadah</option>
                 <option value="olahraga">Olahraga</option>
                 <option value="pemerintahan">Pemerintahan</option>
+                <option value="umum">Umum</option>
                 <option value="lainnya">Lainnya</option>
             </select>
         </div>

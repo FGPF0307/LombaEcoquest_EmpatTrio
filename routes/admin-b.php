@@ -33,6 +33,6 @@ Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () 
     Route::get('pengunjung', [PengunjungController::class, 'index'])->name('pengunjung.index');
     Route::resource('users', UserController::class);
     Route::resource('agenda', AgendaController::class);
-    Route::resource('dokumen', DokumenController::class);
+    Route::resource('dokumen', DokumenController::class)->parameters(['dokumen' => 'dokumen']); // tanpa ini jadi {dokuman}
     Route::resource('banner', BannerController::class);
 });

@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Publik;
 
 use App\Http\Controllers\Controller;
 use App\Models\Agenda;
+use App\Models\Aparat;
 use App\Models\Banner;
 use App\Models\Berita;
 use App\Models\Layanan;
@@ -26,7 +27,11 @@ class BerandaController extends Controller
 
         $kepend = Statistik::where('kategori', 'kependudukan')->pluck('nilai', 'label');
 
+        // Kepala desa dari data Aparat Desa (foto diunggah lewat menu Aparat Desa)
+        $kades = Aparat::where('jabatan', 'like', 'Kepala Desa%')->orderBy('urutan')->first();
+
         return view('beranda', [
+            'kades'         => $kades,
             'banner'        => Banner::where('is_aktif', true)->orderBy('urutan')->take(5)->get(),
             'totalPenduduk' => (int)($kepend->get('Total Penduduk') ?? $kepend->get('Total') ?? 0),
             'jumlahKk'      => (int)($kepend->get('Kepala Keluarga') ?? $kepend->get('KK') ?? 0),

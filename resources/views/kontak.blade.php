@@ -14,8 +14,9 @@
                     <div class="form-group"><label>Nama</label><input name="nama" value="{{ old('nama') }}" required></div>
                     <div class="form-group"><label>Email</label><input type="email" name="email" value="{{ old('email') }}" required></div>
                 </div>
+                <div class="form-group"><label>No. Telepon (opsional)</label><input type="tel" name="telepon" value="{{ old('telepon') }}" maxlength="20"></div>
                 <div class="form-group"><label>Subjek</label><input name="subjek" value="{{ old('subjek') }}" required></div>
-                <div class="form-group"><label>Pesan</label><textarea name="pesan" rows="5" required>{{ old('pesan') }}</textarea></div>
+                <div class="form-group"><label>Pesan</label><textarea name="isi" rows="5" required>{{ old('isi') }}</textarea></div>
                 <button type="submit" class="btn btn-primary">Kirim Pesan</button>
             </form>
         </div>

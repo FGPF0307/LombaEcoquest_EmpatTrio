@@ -257,25 +257,71 @@
         </div>
 
         {{-- Form pesan singkat --}}
-        <div style="margin-top:2rem;background:#fff;border-radius:16px;padding:1.5rem">
+        <div id="kirim-pesan" style="margin-top:2rem;background:#fff;border-radius:16px;padding:1.5rem;scroll-margin-top:100px">
+          <style>
+          .kp-form{display:grid;gap:.75rem}
+          .kp-form input,.kp-form textarea{width:100%;box-sizing:border-box;padding:.6rem .85rem;border:1.5px solid #cfd8d3;border-radius:8px;font-size:.88rem;font-family:inherit;outline:none;background:#fff;color:var(--ink)}
+          .kp-form input:focus,.kp-form textarea:focus{border-color:var(--g7)}
+          .kp-form .kp-err{border-color:#ef4444}
+          .kp-form textarea{resize:vertical}
+          .kp-note{font-size:.75rem;color:var(--mut);margin-top:-.4rem}
+          .kp-msg{font-size:.78rem;color:#b91c1c;margin-top:-.45rem}
+          </style>
           <h3 style="font-size:1rem;margin-bottom:1rem">Kirim Pesan</h3>
           @if(session('sukses_pesan'))
-          <p style="color:#065f46;background:#d1fae5;padding:.6rem .9rem;border-radius:8px;font-size:.85rem;margin-bottom:1rem">{{ session('sukses_pesan') }}</p>
+          <p role="status" style="color:#065f46;background:#d1fae5;padding:.6rem .9rem;border-radius:8px;font-size:.85rem;margin-bottom:1rem">{{ session('sukses_pesan') }}</p>
           @endif
-          <form method="POST" action="{{ route('kontak.store') }}">
+          @php $ep = $errors->pesan; @endphp
+          @if($ep->any())
+          <div role="alert" style="color:#991b1b;background:#fee2e2;padding:.6rem .9rem;border-radius:8px;font-size:.82rem;margin-bottom:1rem">
+            Pesan belum terkirim. Periksa isian yang ditandai merah.
+          </div>
+          @endif
+          <form method="POST" action="{{ route('kontak.store') }}" class="kp-form" id="form-pesan" novalidate>
             @csrf
-            <div style="display:grid;gap:.75rem">
-              <input type="text" name="nama" placeholder="Nama *" required value="{{ old('nama') }}"
-                style="padding:.6rem .85rem;border:1.5px solid var(--g2);border-radius:8px;font-size:.88rem;outline:none">
-              <input type="email" name="email" placeholder="Email *" required value="{{ old('email') }}"
-                style="padding:.6rem .85rem;border:1.5px solid var(--g2);border-radius:8px;font-size:.88rem;outline:none">
-              <input type="text" name="subjek" placeholder="Subjek *" required value="{{ old('subjek') }}"
-                style="padding:.6rem .85rem;border:1.5px solid var(--g2);border-radius:8px;font-size:.88rem;outline:none">
-              <textarea name="isi" rows="4" placeholder="Pesan Anda *" required
-                style="padding:.6rem .85rem;border:1.5px solid var(--g2);border-radius:8px;font-size:.88rem;resize:vertical;outline:none">{{ old('isi') }}</textarea>
-              <button type="submit" class="btn btn-gold" style="justify-content:center">Kirim Pesan</button>
-            </div>
+            <input type="text" name="nama" placeholder="Nama *" required maxlength="100" value="{{ old('nama') }}" aria-label="Nama" class="{{ $ep->has('nama') ? 'kp-err' : '' }}">
+            @if($ep->has('nama'))<p class="kp-msg">{{ $ep->first('nama') }}</p>@endif
+
+            <input type="email" name="email" placeholder="Email *" required maxlength="150" value="{{ old('email') }}" aria-label="Email" class="{{ $ep->has('email') ? 'kp-err' : '' }}">
+            @if($ep->has('email'))<p class="kp-msg">{{ $ep->first('email') }}</p>@endif
+
+            <input type="tel" name="telepon" placeholder="No. Telepon / WhatsApp (opsional)" maxlength="20" inputmode="tel" value="{{ old('telepon') }}" aria-label="Nomor telepon (opsional)" class="{{ $ep->has('telepon') ? 'kp-err' : '' }}">
+            @if($ep->has('telepon'))<p class="kp-msg">{{ $ep->first('telepon') }}</p>@else<p class="kp-note">Boleh dikosongkan. Diisi jika ingin dihubungi lewat telepon/WA.</p>@endif
+
+            <input type="text" name="subjek" placeholder="Subjek *" required maxlength="200" value="{{ old('subjek') }}" aria-label="Subjek" class="{{ $ep->has('subjek') ? 'kp-err' : '' }}">
+            @if($ep->has('subjek'))<p class="kp-msg">{{ $ep->first('subjek') }}</p>@endif
+
+            <textarea name="isi" rows="4" placeholder="Pesan Anda *" required maxlength="5000" aria-label="Pesan" class="{{ $ep->has('isi') ? 'kp-err' : '' }}">{{ old('isi') }}</textarea>
+            @if($ep->has('isi'))<p class="kp-msg">{{ $ep->first('isi') }}</p>@endif
+
+            <button type="submit" class="btn btn-gold" style="justify-content:center">Kirim Pesan</button>
           </form>
+          <script>
+          // Cek di browser dulu supaya pesan kosong / hanya spasi tidak terkirim
+          document.getElementById('form-pesan').addEventListener('submit', function (e) {
+            const f = this, cek = [
+              ['nama',   v => v.trim() !== '',                               'Nama wajib diisi.'],
+              ['email',  v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()),    'Format email tidak valid.'],
+              ['telepon',v => v.trim() === '' || /^[0-9+\-\s()]{6,20}$/.test(v.trim()), 'Nomor telepon hanya boleh berisi angka (boleh diawali +), 6–20 digit.'],
+              ['subjek', v => v.trim() !== '',                               'Subjek wajib diisi.'],
+              ['isi',    v => v.trim().length >= 3,                          'Pesan tidak boleh kosong.'],
+            ];
+            f.querySelectorAll('.kp-msg.js').forEach(m => m.remove());
+            let pertama = null;
+            cek.forEach(([nama, ok, pesan]) => {
+              const el = f.elements[nama];
+              const valid = ok(el.value);
+              el.classList.toggle('kp-err', !valid);
+              if (!valid) {
+                const p = document.createElement('p'); p.className = 'kp-msg js'; p.textContent = pesan;
+                const note = el.nextElementSibling;
+                (note && note.classList.contains('kp-note') ? note : el).insertAdjacentElement('afterend', p);
+                pertama = pertama || el;
+              }
+            });
+            if (pertama) { e.preventDefault(); pertama.focus(); }
+          });
+          </script>
         </div>
       </div>
 

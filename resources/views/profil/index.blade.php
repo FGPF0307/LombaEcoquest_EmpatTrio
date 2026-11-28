@@ -20,6 +20,7 @@
       <a href="#visi-misi">Visi &amp; Misi</a>
       <a href="#sejarah">Sejarah</a>
       <a href="#perangkat">Perangkat Desa</a>
+      @if($fasilitas->count())<a href="#fasilitas">Fasilitas Desa</a>@endif
       <a href="#wilayah">Batas Wilayah</a>
       @if($lahan->count())<a href="#lahan">Penggunaan Lahan</a>@endif
     </nav>
@@ -159,8 +160,92 @@
 </section>
 @endif
 
+{{-- FASILITAS DESA --}}
+@if($fasilitas->count())
+@php
+  $katFas = [
+    'pendidikan' => ['label' => 'Pendidikan', 'icon' => 'grad'],
+    'kesehatan'  => ['label' => 'Kesehatan',  'icon' => 'heart'],
+    'ibadah'     => ['label' => 'Ibadah',     'icon' => 'building'],
+    'olahraga'     => ['label' => 'Olahraga',     'icon' => 'target'],
+    'pemerintahan' => ['label' => 'Pemerintahan', 'icon' => 'landmark'],
+    'umum'         => ['label' => 'Umum',         'icon' => 'home'],
+    'lainnya'      => ['label' => 'Lainnya',      'icon' => 'building'],
+  ];
+  $perKat = $fasilitas->groupBy('kategori');
+@endphp
+<section id="fasilitas" class="section">
+  <style>
+  .fas-filter{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.5rem}
+  .fas-filter button{border:1.5px solid var(--line);background:#fff;color:var(--g8);border-radius:999px;padding:.4rem .95rem;font-size:.82rem;font-weight:600;cursor:pointer;font-family:inherit;transition:.2s}
+  .fas-filter button span{display:inline-block;min-width:1.4em;margin-left:.3rem;padding:0 .35rem;border-radius:999px;background:var(--g1);color:var(--g7);font-size:.72rem}
+  .fas-filter button.active{background:var(--g7);border-color:var(--g7);color:#fff}
+  .fas-filter button.active span{background:rgba(255,255,255,.2);color:#fff}
+  .fas-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem}
+  .fas-card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+  .fas-card:hover{transform:translateY(-3px);box-shadow:var(--sh)}
+  .fas-card[hidden]{display:none}
+  .fas-img{aspect-ratio:16/9;background:var(--g1);display:grid;place-items:center;color:var(--g7)}
+  .fas-img img{width:100%;height:100%;object-fit:cover;display:block}
+  .fas-img .ic{width:38px;height:38px;opacity:.75}
+  .fas-body{padding:1rem 1.1rem 1.1rem;display:flex;flex-direction:column;gap:.35rem;flex:1}
+  .fas-kat{align-self:flex-start;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--gold2)}
+  .fas-nama{font-size:.98rem;font-weight:700;color:var(--g9);line-height:1.35;overflow-wrap:anywhere}
+  .fas-jenis{font-size:.8rem;color:var(--g7);font-weight:600}
+  .fas-info{list-style:none;margin:.3rem 0 0;padding:0;display:grid;gap:.25rem;font-size:.78rem;color:var(--mut)}
+  .fas-info li{overflow-wrap:anywhere}
+  </style>
+  <div class="container">
+    <div style="margin-bottom:1.5rem">
+      <span style="color:var(--g7);font-size:.8rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em">Sarana &amp; Prasarana</span>
+      <h2 style="margin:4px 0 0">Fasilitas Desa</h2>
+    </div>
+
+    <div class="fas-filter" role="group" aria-label="Filter kategori fasilitas">
+      <button type="button" class="active" data-kat="">Semua <span>{{ $fasilitas->count() }}</span></button>
+      @foreach($perKat as $kat => $rows)
+      <button type="button" data-kat="{{ $kat }}">{{ $katFas[$kat]['label'] ?? ucfirst($kat) }} <span>{{ $rows->count() }}</span></button>
+      @endforeach
+    </div>
+
+    <div class="fas-grid">
+      @foreach($fasilitas as $f)
+      @php $foto = $f->media->first(); $ik = $katFas[$f->kategori]['icon'] ?? 'building'; @endphp
+      <article class="fas-card reveal" data-kat="{{ $f->kategori }}">
+        <div class="fas-img">
+          @if($foto)
+            <img src="{{ $foto->url() }}" alt="{{ $f->nama }}" loading="lazy">
+          @else
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">{!! config('icons.' . $ik, '') !!}</svg>
+          @endif
+        </div>
+        <div class="fas-body">
+          <span class="fas-kat">{{ $katFas[$f->kategori]['label'] ?? ucfirst($f->kategori) }}</span>
+          <h3 class="fas-nama">{{ $f->nama }}</h3>
+          <span class="fas-jenis">{{ $f->jenis }}@if($f->jumlah > 1) · {{ $f->jumlah }} unit @endif</span>
+          @if($f->kondisi || $f->alamat || $f->jam_operasional)
+          <ul class="fas-info">
+            @if($f->kondisi)<li>Kondisi: {{ ucfirst($f->kondisi) }}</li>@endif
+            @if($f->alamat)<li>📍 {{ $f->alamat }}</li>@endif
+            @if($f->jam_operasional)<li>🕒 {{ $f->jam_operasional }}</li>@endif
+          </ul>
+          @endif
+        </div>
+      </article>
+      @endforeach
+    </div>
+  </div>
+  <script>
+  document.querySelectorAll('.fas-filter button').forEach(btn => btn.addEventListener('click', () => {
+    document.querySelectorAll('.fas-filter button').forEach(b => b.classList.toggle('active', b === btn));
+    document.querySelectorAll('.fas-card').forEach(c => { c.hidden = !!btn.dataset.kat && c.dataset.kat !== btn.dataset.kat; });
+  }));
+  </script>
+</section>
+@endif
+
 {{-- BATAS WILAYAH --}}
-<section id="wilayah" class="section">
+<section id="wilayah" class="section" style="background:#fff">
   <div class="container">
     <div style="margin-bottom:2rem">
       <span style="color:var(--g7);font-size:.8rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em">Geografis</span>
@@ -194,7 +279,7 @@
 
 {{-- PENGGUNAAN LAHAN --}}
 @if($lahan->count())
-<section id="lahan" class="section" style="background:#fff">
+<section id="lahan" class="section">
   <div class="container">
     <div style="margin-bottom:2rem">
       <span style="color:var(--g7);font-size:.8rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em">Data Wilayah</span>
