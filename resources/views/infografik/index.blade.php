@@ -32,6 +32,11 @@
 .stat-table tbody tr:hover{background:var(--g0)}
 .stat-table tfoot tr td{background:var(--g1);font-weight:700;color:var(--g9);border-top:2px solid var(--g4);border:1px solid var(--g3)}
 .info-title-row{margin-bottom:2rem}
+.kep-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin-bottom:2rem}
+.kep-summary-item{background:#fff;border:1px solid var(--line);border-left:4px solid var(--g7);border-radius:14px;padding:1rem 1.25rem;box-shadow:var(--sh)}
+.kep-summary-label{font-size:.78rem;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+.kep-summary-val{font-size:1.6rem;font-weight:700;color:var(--g7);margin-top:.2rem}
+.kep-summary-val span{font-size:.85rem;font-weight:500;color:var(--mut)}
 .info-category-label{color:var(--g7);font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em}
 .info-h2{margin:4px 0 0;font-size:1.5rem}
 </style>
@@ -47,9 +52,6 @@
     @foreach([
       'kependudukan' => 'Kependudukan',
       'wilayah'      => 'Wilayah',
-      'pendidikan'   => 'Pendidikan',
-      'pekerjaan'    => 'Pekerjaan',
-      'agama'        => 'Agama',
     ] as $key => $label)
     @if($statistik->where('kategori', $key)->count())
     <button data-tab="{{ $key }}" role="tab" aria-selected="false"
@@ -82,73 +84,86 @@
       </div>
 
       @php
-        $laki  = $kep->first(fn($s) => str_contains(strtolower($s->label), 'laki'));
-        $prem  = $kep->first(fn($s) => str_contains(strtolower($s->label), 'perempuan'));
-        $total = $laki && $prem ? $laki->nilai + $prem->nilai : $kep->sum('nilai');
+        // Ringkasan (bukan bagian dari grafik)
+        $ringkasan = $kep->where('kelompok', 'umum');
+
+        // Grafik per kategori — tiap kategori dijumlahkan terpisah
+        $kelompokGrafik = [
+          'jk'   => ['judul' => 'Perbandingan Jenis Kelamin', 'kolom' => 'JENIS KELAMIN', 'data' => $kep->where('kelompok', 'jenis_kelamin')],
+          'ru'   => ['judul' => 'Rentang Umur',               'kolom' => 'RENTANG UMUR',  'data' => $kep->where('kelompok', 'rentang_umur')],
+          'ku'   => ['judul' => 'Kategori Umur',              'kolom' => 'KATEGORI UMUR', 'data' => $kep->where('kelompok', 'kategori_umur')],
+          'pend' => ['judul' => 'Tingkat Pendidikan',         'kolom' => 'PENDIDIKAN',    'data' => $statistik->where('kategori', 'pendidikan')->sortBy('urutan')],
+          'pek'  => ['judul' => 'Mata Pencaharian',           'kolom' => 'PEKERJAAN',     'data' => $statistik->where('kategori', 'pekerjaan')->sortBy('urutan')],
+          'agm'  => ['judul' => 'Agama',                      'kolom' => 'AGAMA',         'data' => $statistik->where('kategori', 'agama')->sortBy('urutan')],
+        ];
       @endphp
 
-      {{-- Grafik --}}
+      {{-- Ringkasan --}}
+      @if($ringkasan->count())
+      <div class="kep-summary reveal">
+        @foreach($ringkasan as $s)
+        <div class="kep-summary-item">
+          <div class="kep-summary-label">{{ $s->label }}</div>
+          <div class="kep-summary-val">{{ number_format($s->nilai, 0, ',', '.') }} <span>{{ $s->satuan }}</span></div>
+        </div>
+        @endforeach
+      </div>
+      @endif
+
+      @foreach($kelompokGrafik as $prefix => $g)
+      @continue($g['data']->isEmpty())
+      @php $tot = $g['data']->sum('nilai'); @endphp
       <div class="info-card reveal">
         <div class="info-card-head">
           <div class="info-card-title">
             <svg class="ic" viewBox="0 0 24 24" style="width:18px;height:18px">{!! config('icons.chart','') !!}</svg>
-            Grafik Kependudukan
+            {{ $g['judul'] }}
           </div>
-          <div class="chart-toggle" id="kep-toggle">
-            <button class="active" onclick="showChart('kep','pie',this)">Pie</button>
-            <button onclick="showChart('kep','bar',this)">Bar</button>
+          <div class="chart-toggle">
+            <button class="active" onclick="showChart('{{ $prefix }}','pie',this)">Pie</button>
+            <button onclick="showChart('{{ $prefix }}','bar',this)">Bar</button>
           </div>
         </div>
         <div class="chart-wrap" style="position:relative;height:300px">
-          <canvas id="kep-canvas"></canvas>
+          <canvas id="{{ $prefix }}-canvas"></canvas>
         </div>
-      </div>
-
-      {{-- Tabel --}}
-      <div class="info-card reveal">
-        <div class="info-card-head">
-          <div class="info-card-title">
-            <svg class="ic" viewBox="0 0 24 24" style="width:18px;height:18px">{!! config('icons.table','') !!}</svg>
-            Tabel Kependudukan
-          </div>
-        </div>
-        <div class="stat-table-wrap">
+        <div class="stat-table-wrap" style="border-top:1px solid var(--line)">
           <table class="stat-table">
             <thead>
               <tr>
                 <th style="width:50px">NO</th>
-                <th>KELOMPOK</th>
+                <th>{{ $g['kolom'] }}</th>
                 <th class="num">JUMLAH (JIWA)</th>
                 <th class="num">%</th>
               </tr>
             </thead>
             <tbody>
-              @foreach($kep as $s)
-              <tr>
+              @foreach($g['data'] as $s)
+              <tr @if($s->label === 'Belum Mengisi') style="color:var(--mut);font-style:italic" @endif>
                 <td>{{ $loop->iteration }}</td>
                 <td>{{ $s->label }}</td>
-                <td class="num">{{ number_format($s->nilai) }}</td>
-                <td class="pct">{{ $total > 0 ? number_format($s->nilai / $total * 100, 2) : '0,00' }}%</td>
+                <td class="num">{{ number_format($s->nilai, 0, ',', '.') }}</td>
+                <td class="pct">{{ $tot > 0 ? number_format($s->nilai / $tot * 100, 2, ',', '.') : '0,00' }}%</td>
               </tr>
               @endforeach
             </tbody>
             <tfoot>
               <tr>
                 <td colspan="2">TOTAL</td>
-                <td class="num">{{ number_format($total) }}</td>
+                <td class="num">{{ number_format($tot, 0, ',', '.') }}</td>
                 <td class="pct">100,00%</td>
               </tr>
             </tfoot>
           </table>
         </div>
       </div>
-
       <script>
-      window._kepData = {
-        labels: @json($kep->pluck('label')->values()),
-        values: @json($kep->pluck('nilai')->map(fn($v)=>(float)$v)->values()),
+      window['_{{ $prefix }}Data'] = {
+        labels: @json($g['data']->pluck('label')->values()),
+        values: @json($g['data']->pluck('nilai')->map(fn($v)=>(float)$v)->values()),
       };
       </script>
+      @endforeach
     </div>
     @endif
 
@@ -159,22 +174,6 @@
       <div class="info-title-row">
         <span class="info-category-label">Geografis</span>
         <h2 class="info-h2">Data Wilayah</h2>
-      </div>
-
-      <div class="info-card reveal">
-        <div class="info-card-head">
-          <div class="info-card-title">
-            <svg class="ic" viewBox="0 0 24 24" style="width:18px;height:18px">{!! config('icons.chart','') !!}</svg>
-            Grafik Wilayah
-          </div>
-          <div class="chart-toggle" id="wil-toggle">
-            <button class="active" onclick="showChart('wil','pie',this)">Pie</button>
-            <button onclick="showChart('wil','bar',this)">Bar</button>
-          </div>
-        </div>
-        <div class="chart-wrap" style="position:relative;height:300px">
-          <canvas id="wil-canvas"></canvas>
-        </div>
       </div>
 
       <div class="info-card reveal">
@@ -204,209 +203,6 @@
               </tr>
               @endforeach
             </tbody>
-          </table>
-        </div>
-      </div>
-
-      <script>
-      window._wilData = {
-        labels: @json($wil->pluck('label')->values()),
-        values: @json($wil->pluck('nilai')->map(fn($v)=>(float)$v)->values()),
-      };
-      </script>
-    </div>
-    @endif
-
-    {{-- ===== PENDIDIKAN ===== --}}
-    @php $pend = $statistik->where('kategori','pendidikan')->sortByDesc('nilai'); $totalPend = $pend->sum('nilai'); @endphp
-    @if($pend->count())
-    <div data-panel="pendidikan" hidden>
-      <div class="info-title-row">
-        <span class="info-category-label">Statistik Desa</span>
-        <h2 class="info-h2">Tingkat Pendidikan</h2>
-      </div>
-
-      <div class="info-card reveal">
-        <div class="info-card-head">
-          <div class="info-card-title">
-            <svg class="ic" viewBox="0 0 24 24" style="width:18px;height:18px">{!! config('icons.chart','') !!}</svg>
-            Grafik Tingkat Pendidikan
-          </div>
-          <div class="chart-toggle" id="pend-toggle">
-            <button class="active" onclick="showChart('pend','pie',this)">Pie</button>
-            <button onclick="showChart('pend','bar',this)">Bar</button>
-          </div>
-        </div>
-        <div class="chart-wrap" style="position:relative;height:300px">
-          <canvas id="pend-canvas"></canvas>
-        </div>
-      </div>
-
-      <div class="info-card reveal">
-        <div class="info-card-head">
-          <div class="info-card-title">
-            <svg class="ic" viewBox="0 0 24 24" style="width:18px;height:18px">{!! config('icons.table','') !!}</svg>
-            Tabel Tingkat Pendidikan
-          </div>
-        </div>
-        <div class="stat-table-wrap">
-          <table class="stat-table">
-            <thead>
-              <tr>
-                <th style="width:50px">NO</th>
-                <th>KELOMPOK</th>
-                <th class="num">JUMLAH (JIWA)</th>
-                <th class="num">%</th>
-              </tr>
-            </thead>
-            <tbody>
-              @foreach($pend as $s)
-              <tr>
-                <td>{{ $loop->iteration }}</td>
-                <td>{{ $s->label }}</td>
-                <td class="num">{{ number_format($s->nilai) }}</td>
-                <td class="pct">{{ $totalPend > 0 ? number_format($s->nilai / $totalPend * 100, 2) : '0,00' }}%</td>
-              </tr>
-              @endforeach
-            </tbody>
-            <tfoot>
-              <tr>
-                <td colspan="2">TOTAL</td>
-                <td class="num">{{ number_format($totalPend) }}</td>
-                <td class="pct">100,00%</td>
-              </tr>
-            </tfoot>
-          </table>
-        </div>
-      </div>
-
-      <script>
-      window._pendData = {
-        labels: @json($pend->pluck('label')->values()),
-        values: @json($pend->pluck('nilai')->map(fn($v)=>(float)$v)->values()),
-      };
-      </script>
-    </div>
-    @endif
-
-    {{-- ===== PEKERJAAN ===== --}}
-    @php $pek = $statistik->where('kategori','pekerjaan')->sortByDesc('nilai'); $totalPek = $pek->sum('nilai'); @endphp
-    @if($pek->count())
-    <div data-panel="pekerjaan" hidden>
-      <div class="info-title-row">
-        <span class="info-category-label">Statistik Desa</span>
-        <h2 class="info-h2">Mata Pencaharian</h2>
-      </div>
-
-      <div class="info-card reveal">
-        <div class="info-card-head">
-          <div class="info-card-title">
-            <svg class="ic" viewBox="0 0 24 24" style="width:18px;height:18px">{!! config('icons.chart','') !!}</svg>
-            Grafik Mata Pencaharian
-          </div>
-          <div class="chart-toggle" id="pek-toggle">
-            <button class="active" onclick="showChart('pek','pie',this)">Pie</button>
-            <button onclick="showChart('pek','bar',this)">Bar</button>
-          </div>
-        </div>
-        <div class="chart-wrap" style="position:relative;height:300px">
-          <canvas id="pek-canvas"></canvas>
-        </div>
-      </div>
-
-      <div class="info-card reveal">
-        <div class="info-card-head">
-          <div class="info-card-title">
-            <svg class="ic" viewBox="0 0 24 24" style="width:18px;height:18px">{!! config('icons.table','') !!}</svg>
-            Tabel Mata Pencaharian
-          </div>
-        </div>
-        <div class="stat-table-wrap">
-          <table class="stat-table">
-            <thead>
-              <tr>
-                <th style="width:50px">NO</th>
-                <th>KELOMPOK</th>
-                <th class="num">JUMLAH (JIWA)</th>
-                <th class="num">%</th>
-              </tr>
-            </thead>
-            <tbody>
-              @foreach($pek as $s)
-              <tr>
-                <td>{{ $loop->iteration }}</td>
-                <td>{{ $s->label }}</td>
-                <td class="num">{{ number_format($s->nilai) }}</td>
-                <td class="pct">{{ $totalPek > 0 ? number_format($s->nilai / $totalPek * 100, 2) : '0,00' }}%</td>
-              </tr>
-              @endforeach
-            </tbody>
-            <tfoot>
-              <tr>
-                <td colspan="2">TOTAL</td>
-                <td class="num">{{ number_format($totalPek) }}</td>
-                <td class="pct">100,00%</td>
-              </tr>
-            </tfoot>
-          </table>
-        </div>
-      </div>
-
-      <script>
-      window._pekData = {
-        labels: @json($pek->pluck('label')->values()),
-        values: @json($pek->pluck('nilai')->map(fn($v)=>(float)$v)->values()),
-      };
-      </script>
-    </div>
-    @endif
-
-    {{-- ===== AGAMA — tabel netral, tanpa grafik, tanpa persentase ===== --}}
-    @php
-      $agama = $statistik->where('kategori','agama')
-                          ->sortBy(fn($s) => match(strtolower($s->label)) {
-                            'islam' => 1, 'katolik' => 2, 'protestan' => 3,
-                            'hindu' => 4, 'buddha' => 5, 'khonghucu' => 6, default => 7,
-                          });
-    @endphp
-    @if($agama->count())
-    <div data-panel="agama" hidden>
-      <div class="info-title-row">
-        <span class="info-category-label">Statistik Desa</span>
-        <h2 class="info-h2">Data Keagamaan</h2>
-      </div>
-
-      <div class="info-card reveal">
-        <div class="info-card-head">
-          <div class="info-card-title">
-            <svg class="ic" viewBox="0 0 24 24" style="width:18px;height:18px">{!! config('icons.table','') !!}</svg>
-            Tabel Data Keagamaan
-          </div>
-        </div>
-        <div class="stat-table-wrap">
-          <table class="stat-table">
-            <thead>
-              <tr>
-                <th style="width:50px">NO</th>
-                <th>AGAMA</th>
-                <th class="num">JUMLAH (JIWA)</th>
-              </tr>
-            </thead>
-            <tbody>
-              @foreach($agama as $s)
-              <tr>
-                <td>{{ $loop->iteration }}</td>
-                <td>{{ $s->label }}</td>
-                <td class="num">{{ number_format($s->nilai) }}</td>
-              </tr>
-              @endforeach
-            </tbody>
-            <tfoot>
-              <tr>
-                <td colspan="2">TOTAL</td>
-                <td class="num">{{ number_format($agama->sum('nilai')) }}</td>
-              </tr>
-            </tfoot>
           </table>
         </div>
       </div>
@@ -453,7 +249,8 @@ function initChart(prefix, type) {
   if (_charts[prefix]) { _charts[prefix].destroy(); delete _charts[prefix]; }
 
   const isBar = type === 'bar';
-  const bg = PALETTE.slice(0, data.values.length);
+  // "Belum Mengisi" selalu abu-abu supaya beda dari kategori yang terisi
+  const bg = data.labels.map((lbl, i) => lbl === 'Belum Mengisi' ? '#b8bec6' : PALETTE[i % PALETTE.length]);
   const total = data.values.reduce((a, b) => a + b, 0);
 
   _charts[prefix] = new Chart(canvas, {
@@ -517,20 +314,20 @@ function showChart(prefix, type, btn) {
   initChart(prefix, type);
 }
 
-const _panelPrefix = { kependudukan:'kep', wilayah:'wil', pendidikan:'pend', pekerjaan:'pek' };
+const _panelPrefix = {
+  kependudukan: ['jk', 'ru', 'ku', 'pend', 'pek', 'agm'],
+};
 
 document.addEventListener('DOMContentLoaded', () => {
-  Object.entries(_panelPrefix).forEach(([panelId, prefix]) => {
+  Object.entries(_panelPrefix).forEach(([panelId, prefixes]) => {
     const panel = document.querySelector('[data-panel="' + panelId + '"]');
     if (!panel) return;
+    const initAll = () => prefixes.forEach(p => { if (!_charts[p]) initChart(p, 'pie'); });
     if (!panel.hidden) {
-      initChart(prefix, 'pie');
+      initAll();
     } else {
       const obs = new MutationObserver(() => {
-        if (!panel.hidden) {
-          obs.disconnect();
-          if (!_charts[prefix]) initChart(prefix, 'pie');
-        }
+        if (!panel.hidden) { obs.disconnect(); initAll(); }
       });
       obs.observe(panel, { attributes: true, attributeFilter: ['hidden'] });
     }

@@ -24,7 +24,7 @@ class FasilitasController extends Controller
         $data = $request->validate([
             'nama'      => 'required|string|max:200',
             'kategori'  => 'required|string|max:100',
-            'jenis'     => 'nullable|string|max:100',
+            'jenis'     => 'required|string|max:100',
             'kondisi'   => 'nullable|string',
             'jumlah'    => 'nullable|integer',
             'alamat'    => 'nullable|string',
@@ -49,7 +49,7 @@ class FasilitasController extends Controller
         $data = $request->validate([
             'nama'      => 'required|string|max:200',
             'kategori'  => 'required|string|max:100',
-            'jenis'     => 'nullable|string|max:100',
+            'jenis'     => 'required|string|max:100',
             'kondisi'   => 'nullable|string',
             'jumlah'    => 'nullable|integer',
             'alamat'    => 'nullable|string',

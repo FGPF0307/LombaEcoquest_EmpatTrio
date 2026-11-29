@@ -15,7 +15,7 @@
         <div class="form-group">
             <label>Kategori</label>
             <select name="kategori" class="form-control">
-                @foreach(['pendidikan','kesehatan','ibadah','olahraga','pemerintahan','lainnya'] as $k)
+                @foreach(['pendidikan','kesehatan','ibadah','olahraga','pemerintahan','umum','lainnya'] as $k)
                 <option value="{{ $k }}" @selected(old('kategori', $fasilitas->kategori)==$k)>{{ ucfirst($k) }}</option>
                 @endforeach
             </select>

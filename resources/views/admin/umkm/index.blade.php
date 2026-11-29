@@ -12,7 +12,7 @@
         <tbody>
         @forelse($umkm as $u)
         <tr>
-            <td>{{ Str::limit($u->nama, 40) }}</td>
+            <td>{{ Str::limit($u->nama_usaha, 40) }}</td>
             <td>{{ $u->kategori }}</td>
             <td>{{ $u->pemilik }}</td>
             <td>

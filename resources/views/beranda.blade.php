@@ -93,15 +93,20 @@
   <div class="container">
     <div class="split">
       <div style="text-align:center">
-        @if($desa->foto_kades)
-        <img src="{{ Storage::url($desa->foto_kades) }}" alt="{{ $desa->nama_kades }}"
-          style="width:100%;max-width:260px;aspect-ratio:3/4;object-fit:cover;border-radius:20px;border:4px solid var(--g2)">
+        @php
+          // Foto dari Pengaturan Desa; kalau kosong pakai foto Kepala Desa di menu Aparat Desa
+          $fotoKades = $desa->foto_kades ?: $kades?->foto;
+          $namaKades = $desa->nama_kades ?: ($kades?->nama ?? '-');
+        @endphp
+        @if($fotoKades)
+        <img src="{{ Storage::url($fotoKades) }}" alt="Foto {{ $namaKades }}"
+          style="display:block;margin:auto;width:100%;max-width:260px;aspect-ratio:3/4;object-fit:cover;border-radius:20px;border:4px solid var(--g1);box-shadow:var(--sh)">
         @else
-        <div style="width:100%;max-width:260px;aspect-ratio:3/4;border-radius:20px;background:var(--g2);display:grid;place-items:center;margin:auto">
+        <div style="width:100%;max-width:260px;aspect-ratio:3/4;border-radius:20px;background:var(--g1);display:grid;place-items:center;margin:auto">
           <svg class="ic" viewBox="0 0 24 24" style="width:60px;height:60px;opacity:.3" aria-hidden="true">{!! config('icons.user','') !!}</svg>
         </div>
         @endif
-        <p style="font-weight:700;margin-top:.75rem;font-size:.95rem">{{ $desa->nama_kades ?? '-' }}</p>
+        <p style="font-weight:700;margin-top:.75rem;font-size:.95rem">{{ $namaKades }}</p>
         <p style="font-size:.8rem;color:var(--mut)">Kepala Desa {{ $desa->nama_desa ?? '' }}</p>
       </div>
       <div>
@@ -128,9 +133,10 @@
       @foreach($potensi as $p)
       <a href="{{ route('potensi.show', $p->slug) }}" class="card reveal" style="text-decoration:none">
         @if($p->thumbnail)
-        <div class="card-img" style="background-image:url('{{ Storage::url($p->thumbnail->path) }}')"></div>
+        <img class="card-img" src="{{ Storage::url($p->thumbnail->path) }}" alt="{{ $p->nama }}" loading="lazy"
+          style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover">
         @else
-        <div class="card-img" style="background:var(--g2);display:grid;place-items:center">
+        <div class="card-img" style="aspect-ratio:4/3;background:var(--g1);display:grid;place-items:center">
           <svg class="ic" viewBox="0 0 24 24" style="width:40px;height:40px;color:var(--g5)" aria-hidden="true">{!! config('icons.mountain','') !!}</svg>
         </div>
         @endif
@@ -223,17 +229,7 @@
       </div>
       <a href="{{ route('layanan.index') }}" class="btn btn-outline">Semua Layanan →</a>
     </div>
-    <div class="minis" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr))">
-      @foreach($layanan as $l)
-      <a href="{{ route('layanan.show', $l->slug) }}" class="mini reveal">
-        <i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">{!! config('icons.file','') !!}</svg></i>
-        <div>
-          <b>{{ $l->nama }}</b>
-          <small>{{ singkat($l->deskripsi ?? '', 50) }}</small>
-        </div>
-      </a>
-      @endforeach
-    </div>
+    <x-layanan-grid :items="$layanan" />
   </div>
 </section>
 @endif
@@ -258,10 +254,11 @@
         @foreach($produkUmkm as $pk)
         <div class="card" style="min-width:220px;flex-shrink:0;scroll-snap-align:start">
           @if($pk->foto)
-          <div class="card-img" style="background-image:url('{{ Storage::url($pk->foto->path) }}')"></div>
+          <img class="card-img" src="{{ Storage::url($pk->foto->path) }}" alt="{{ $pk->nama }}" loading="lazy"
+            style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover">
           @else
-          <div class="card-img" style="background:var(--g2);display:grid;place-items:center">
-            <svg class="ic" viewBox="0 0 24 24" style="width:36px;height:36px;color:var(--g4)" aria-hidden="true">{!! config('icons.bag','') !!}</svg>
+          <div class="card-img" style="aspect-ratio:4/3;background:var(--g1);display:grid;place-items:center">
+            <svg class="ic" viewBox="0 0 24 24" style="width:36px;height:36px;color:var(--g5)" aria-hidden="true">{!! config('icons.bag','') !!}</svg>
           </div>
           @endif
           <div class="card-body">
@@ -291,14 +288,7 @@
       <h2 style="margin:0">Galeri Desa</h2>
       <a href="{{ route('galeri') }}" class="btn btn-outline">Lihat Semua →</a>
     </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.75rem">
-      @foreach($galeri as $g)
-      <div class="reveal" style="border-radius:12px;overflow:hidden;aspect-ratio:4/3;background:var(--g2)">
-        <img src="{{ $g->url() }}" alt="{{ $g->caption ?? 'Galeri desa' }}"
-          style="width:100%;height:100%;object-fit:cover;display:block" loading="lazy">
-      </div>
-      @endforeach
-    </div>
+    <x-galeri-grid :items="$galeri" />
   </div>
 </section>
 @endif

@@ -5,12 +5,8 @@
     <div class="container">
         <div class="section-title"><h2>Galeri Desa</h2></div>
         @if($galeri->count())
-        <div class="galeri-grid">
-            @foreach($galeri as $g)
-            <img src="{{ Storage::url($g->path) }}" alt="{{ $g->keterangan ?? '' }}">
-            @endforeach
-        </div>
-        {{ $galeri->links() }}
+        <x-galeri-grid :items="$galeri" />
+        <div style="margin-top:1.5rem">{{ $galeri->links() }}</div>
         @else
         <p style="text-align:center;color:var(--gray)">Belum ada foto galeri.</p>
         @endif

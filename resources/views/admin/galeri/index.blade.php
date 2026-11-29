@@ -10,7 +10,7 @@
     <div class="galeri-grid" style="margin-bottom:1.5rem">
         @forelse($galeri as $g)
         <div style="position:relative">
-            <img src="{{ Storage::url($g->path) }}" alt="{{ $g->keterangan }}">
+            <img src="{{ Storage::url($g->path) }}" alt="{{ $g->caption }}">
             <form method="POST" action="{{ route('admin.galeri.destroy', $g->id) }}" data-confirm="Hapus foto ini?" style="position:absolute;top:4px;right:4px">
                 @csrf @method('DELETE')
                 <button class="btn btn-sm btn-danger">×</button>

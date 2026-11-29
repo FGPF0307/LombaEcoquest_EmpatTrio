@@ -22,7 +22,7 @@
         </div>
         <div class="form-group">
             <label>Tahun</label>
-            <input type="number" name="tahun" class="form-control" value="{{ old('tahun', date('Y')) }}">
+            <input type="number" name="tahun" class="form-control" min="1900" max="2100" step="1" value="{{ old('tahun', date('Y')) }}">
         </div>
         <div class="form-group">
             <label>Tanggal Selesai</label>

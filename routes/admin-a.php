@@ -17,8 +17,11 @@ Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () 
 
     Route::resource('berita', BeritaController::class);
     Route::resource('galeri', GaleriController::class);
+    // harus sebelum resource supaya tidak dianggap statistik/{id}
+    Route::put('statistik/simpan-semua', [StatistikController::class, 'simpanSemua'])->name('statistik.simpan-semua');
     Route::resource('statistik', StatistikController::class);
-    Route::resource('fasilitas', FasilitasController::class);
+    // nama parameter ditetapkan manual: tanpa ini Laravel membuatnya {fasilita} dan tidak cocok dengan $fasilitas di controller
+    Route::resource('fasilitas', FasilitasController::class)->parameters(['fasilitas' => 'fasilitas']);
     Route::resource('apbdes', ApbdesController::class);
 
     Route::resource('proyek', ProyekController::class);

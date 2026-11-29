@@ -12,8 +12,8 @@
         <tbody>
         @forelse($potensi as $p)
         <tr>
-            <td>{{ Str::limit($p->judul, 50) }}</td>
-            <td>{{ $p->kategori }}</td>
+            <td>{{ Str::limit($p->nama, 50) }}</td>
+            <td>{{ ucfirst($p->tipe) }}</td>
             <td>
                 <a href="{{ route('admin.potensi.edit', $p->id) }}" class="btn btn-sm btn-outline">Edit</a>
                 <form method="POST" action="{{ route('admin.potensi.destroy', $p->id) }}" style="display:inline" data-confirm="Hapus?">

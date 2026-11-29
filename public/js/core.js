@@ -175,7 +175,9 @@ function initTabs() {
 function initSpy() {
   const links = $$('.subnav a[href^="#"]'); if (!links.length) return;
   const map = links.map(a => [a, $(a.getAttribute('href'))]).filter(x => x[1]);
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => { const on = a.getAttribute('href') === '#' + e.target.id; a.classList.toggle('active', on); if (on) a.scrollIntoView({ inline: 'center', block: 'nearest' }); }); }), { rootMargin: '-35% 0px -60% 0px' });
+  // Geser bar subnav saja (bukan scrollIntoView, yang memotong scroll halaman saat link subnav diklik)
+  const center = a => { const nav = a.parentElement; nav.scrollTo({ left: a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2 }); };
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => { const on = a.getAttribute('href') === '#' + e.target.id; a.classList.toggle('active', on); if (on) center(a); }); }), { rootMargin: '-35% 0px -60% 0px' });
   map.forEach(([, s]) => io.observe(s));
 }
 function initFilter(chipSel, itemSel, inputSel, emptySel) {

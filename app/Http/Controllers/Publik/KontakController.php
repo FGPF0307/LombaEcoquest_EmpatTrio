@@ -10,6 +10,7 @@ use App\Models\PengaturanDesa;
 use App\Models\Pesan;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Validator;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class KontakController extends Controller
@@ -24,15 +25,30 @@ class KontakController extends Controller
 
     public function store(Request $request)
     {
-        $request->validate([
+        $kembali = strtok(url()->previous(), '#') . '#kirim-pesan';
+
+        // error bag "pesan" supaya tidak tercampur dengan error form pengaduan di halaman yang sama
+        $v = Validator::make($request->all(), [
             'nama'    => 'required|string|max:100',
-            'email'   => 'required|email',
-            'telepon' => 'nullable|string|max:20',
+            'email'   => 'required|email|max:150',
+            'telepon' => ['nullable', 'string', 'max:20', 'regex:/^[0-9+\-\s()]{6,20}$/'],
             'subjek'  => 'required|string|max:200',
-            'isi'     => 'required|string',
+            'isi'     => 'required|string|min:3|max:5000',
+        ], [
+            'nama.required'   => 'Nama wajib diisi.',
+            'email.required'  => 'Email wajib diisi.',
+            'email.email'     => 'Format email tidak valid.',
+            'telepon.regex'   => 'Nomor telepon hanya boleh berisi angka (boleh diawali +), 6–20 digit.',
+            'subjek.required' => 'Subjek wajib diisi.',
+            'isi.required'    => 'Pesan tidak boleh kosong.',
+            'isi.min'         => 'Pesan terlalu pendek.',
         ]);
-        Pesan::create($request->only('nama', 'email', 'telepon', 'subjek', 'isi'));
-        return back()->with('sukses', 'Pesan berhasil dikirim. Terima kasih!');
+        if ($v->fails()) {
+            return redirect()->to($kembali)->withErrors($v, 'pesan')->withInput();
+        }
+        Pesan::create($v->validated());
+
+        return redirect()->to($kembali)->with('sukses_pesan', 'Pesan berhasil dikirim. Terima kasih!');
     }
 
     public function dokumen()

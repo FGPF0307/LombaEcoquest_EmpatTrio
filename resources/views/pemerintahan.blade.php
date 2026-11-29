@@ -90,45 +90,7 @@
     </div>
 
     @if($layanan->count())
-    <div class="minis">
-      @foreach($layanan as $l)
-      <div class="mini reveal" style="cursor:pointer" onclick="openModal('modal-layanan-{{ $l->id }}')">
-        <i><svg class="ic" viewBox="0 0 24 24">{!! config('icons.file','') !!}</svg></i>
-        <div>
-          <b>{{ $l->nama }}</b>
-          <small>{{ Str::limit($l->deskripsi ?? '', 60) }}</small>
-        </div>
-      </div>
-      @endforeach
-    </div>
-
-    @foreach($layanan as $l)
-    <div id="modal-layanan-{{ $l->id }}" class="modal" style="display:none">
-      <div class="modal-backdrop" onclick="closeModal('modal-layanan-{{ $l->id }}')"></div>
-      <div class="modal-box" style="max-width:560px">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem">
-          <h3 style="margin:0;color:var(--g7)">{{ $l->nama }}</h3>
-          <button onclick="closeModal('modal-layanan-{{ $l->id }}')" style="border:none;background:none;cursor:pointer;font-size:1.3rem;color:var(--mut);line-height:1">&times;</button>
-        </div>
-        @if($l->deskripsi)<p style="color:var(--g9);margin-bottom:1rem">{!! nl2br(e($l->deskripsi)) !!}</p>@endif
-        @if($l->syarat)
-        <div style="background:var(--g1);border-radius:12px;padding:1rem;margin-bottom:1rem">
-          <div style="font-size:.8rem;font-weight:600;color:var(--g7);margin-bottom:.4rem">Persyaratan</div>
-          <p style="font-size:.88rem;color:var(--g9);margin:0">{!! nl2br(e($l->syarat)) !!}</p>
-        </div>
-        @endif
-        <div style="display:flex;gap:.75rem;flex-wrap:wrap">
-          @if($l->estimasi_waktu)<div style="font-size:.82rem;color:var(--mut)">⏱ {{ $l->estimasi_waktu }}</div>@endif
-          @if($l->biaya)<div style="font-size:.82rem;color:var(--mut)">💰 {{ $l->biaya }}</div>@endif
-        </div>
-        <div style="margin-top:1.25rem;padding-top:1.25rem;border-top:1px solid var(--line)">
-          <a href="{{ route('layanan.show', $l->slug) }}" class="btn btn-gold" style="display:inline-block">
-            Ajukan Layanan →
-          </a>
-        </div>
-      </div>
-    </div>
-    @endforeach
+    <x-layanan-grid :items="$layanan" />
     @else
     <p style="color:var(--mut)">Belum ada layanan tersedia.</p>
     @endif

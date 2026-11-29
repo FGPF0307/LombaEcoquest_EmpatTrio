@@ -27,6 +27,7 @@ class LayananController extends Controller
             'syarat'    => 'nullable|string',
             'prosedur'  => 'nullable|string',
             'waktu'     => 'nullable|string|max:100',
+            'biaya'     => 'nullable|string|max:100',
             'urutan'    => 'nullable|integer',
             'is_aktif'  => 'boolean',
         ]);
@@ -48,6 +49,7 @@ class LayananController extends Controller
             'syarat'    => 'nullable|string',
             'prosedur'  => 'nullable|string',
             'waktu'     => 'nullable|string|max:100',
+            'biaya'     => 'nullable|string|max:100',
             'urutan'    => 'nullable|integer',
             'is_aktif'  => 'boolean',
         ]));

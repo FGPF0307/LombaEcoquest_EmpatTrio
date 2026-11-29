@@ -13,7 +13,7 @@
         @forelse($agenda as $a)
         <tr>
             <td>{{ Str::limit($a->judul, 40) }}</td>
-            <td>{{ tgl_id($a->tanggal) }}</td>
+            <td>{{ tgl_id($a->tanggal_mulai) }}</td>
             <td>{{ $a->lokasi }}</td>
             <td>
                 <a href="{{ route('admin.agenda.edit', $a->id) }}" class="btn btn-sm btn-outline">Edit</a>

@@ -80,7 +80,7 @@
           </div>
         @endif
         <div class="card-body">
-          <div class="card-meta">{{ tgl_id($b->published_at ?? $b->created_at) }}</div>
+          <div class="card-meta" style="font-size:.78rem">{{ tgl_id($b->published_at ?? $b->created_at) }}</div>
           @if($b->kategori)
           <div style="font-size:.75rem;font-weight:600;color:var(--g7);margin-bottom:.3rem">{{ $b->kategori }}</div>
           @endif
@@ -160,8 +160,17 @@
           </div>
           @endif
           <div class="card-body">
+            @if($pk->tahun)
+            <div style="display:inline-flex;align-self:flex-start;width:fit-content;align-items:center;gap:.3rem;padding:.22rem .55rem;margin-bottom:.5rem;border-radius:7px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#fff;font-size:.68rem;font-weight:700;letter-spacing:.02em;box-shadow:0 2px 8px rgba(0,0,0,.12)">
+              <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              Tahun {{ $pk->tahun }}
+            </div>
+            @endif
             <span class="tag {{ $pk->status === 'selesai' ? '' : 'warn' }}">{{ ucfirst($pk->status) }}</span>
             <div class="card-title" style="margin-top:.5rem">{{ $pk->nama }}</div>
+            @if($pk->tanggal_selesai)
+            <p class="card-meta" style="margin-top:.25rem;font-size:.78rem">Tanggal selesai: {{ $pk->tanggal_selesai->locale('id')->translatedFormat('d F Y') }}</p>
+            @endif
             @if($pk->nilai_kontrak)
             <p class="card-meta">Nilai: Rp {{ rupiah_singkat($pk->nilai_kontrak) }}</p>
             @endif

@@ -24,6 +24,8 @@ use App\Models\RtRw;
 
 class DatabaseSeeder extends Seeder
 {
+    private const PROSEDUR_LAYANAN = "Siapkan dokumen persyaratan\nDatang ke Kantor Desa dan ambil nomor antrean\nSerahkan berkas ke petugas pelayanan\nPetugas memeriksa kelengkapan berkas\nSurat ditandatangani Kepala Desa dan dapat diambil";
+
     public function run(): void
     {
         User::create([
@@ -87,14 +89,14 @@ class DatabaseSeeder extends Seeder
         ]);
 
         Layanan::insert([
-            ['nama' => 'Surat Keterangan Domisili',   'slug' => 'surat-keterangan-domisili',   'deskripsi' => 'Surat keterangan tempat tinggal resmi.',          'syarat' => "KTP asli\nKartu Keluarga",              'estimasi_waktu' => '1 hari kerja',   'biaya' => null, 'is_aktif' => true, 'urutan' => 1, 'created_at' => now(), 'updated_at' => now()],
-            ['nama' => 'Surat Keterangan Usaha',      'slug' => 'surat-keterangan-usaha',      'deskripsi' => 'SKU untuk pelaku usaha kecil dan menengah.',      'syarat' => "KTP asli\nFoto lokasi usaha",           'estimasi_waktu' => '2 hari kerja',   'biaya' => null, 'is_aktif' => true, 'urutan' => 2, 'created_at' => now(), 'updated_at' => now()],
-            ['nama' => 'Surat Pengantar KTP / KK',    'slug' => 'surat-pengantar-ktp-kk',      'deskripsi' => 'Surat pengantar untuk pengurusan KTP dan KK.',    'syarat' => "Dokumen pendukung\nSurat pengantar RT",  'estimasi_waktu' => '1 hari kerja',   'biaya' => null, 'is_aktif' => true, 'urutan' => 3, 'created_at' => now(), 'updated_at' => now()],
-            ['nama' => 'Surat Keterangan Tidak Mampu','slug' => 'surat-keterangan-tidak-mampu','deskripsi' => 'SKTM untuk keperluan sosial dan pendidikan.',     'syarat' => "KTP & KK\nSurat pengantar RT/RW",       'estimasi_waktu' => '1–2 hari kerja', 'biaya' => null, 'is_aktif' => true, 'urutan' => 4, 'created_at' => now(), 'updated_at' => now()],
-            ['nama' => 'Izin Keramaian',               'slug' => 'izin-keramaian',               'deskripsi' => 'Izin penyelenggaraan kegiatan masyarakat.',       'syarat' => "Proposal kegiatan\nKTP penanggung jawab",'estimasi_waktu' => '2–3 hari kerja', 'biaya' => null, 'is_aktif' => true, 'urutan' => 5, 'created_at' => now(), 'updated_at' => now()],
-            ['nama' => 'Surat Keterangan Kelahiran',   'slug' => 'surat-keterangan-kelahiran',   'deskripsi' => 'Surat pengantar laporan kelahiran ke Disdukcapil.','syarat' => "KTP orang tua\nKartu Keluarga",          'estimasi_waktu' => '1 hari kerja',   'biaya' => null, 'is_aktif' => true, 'urutan' => 6, 'created_at' => now(), 'updated_at' => now()],
-            ['nama' => 'Surat Keterangan Kematian',    'slug' => 'surat-keterangan-kematian',    'deskripsi' => 'Surat keterangan untuk pengurusan akta kematian.', 'syarat' => "KTP almarhum\nKartu Keluarga",           'estimasi_waktu' => '1 hari kerja',   'biaya' => null, 'is_aktif' => true, 'urutan' => 7, 'created_at' => now(), 'updated_at' => now()],
-            ['nama' => 'Surat Keterangan Pindah',      'slug' => 'surat-keterangan-pindah',      'deskripsi' => 'Surat pengantar pindah domisili antar desa/kota.', 'syarat' => "KTP & KK\nSurat pengantar RT/RW",        'estimasi_waktu' => '2 hari kerja',   'biaya' => null, 'is_aktif' => true, 'urutan' => 8, 'created_at' => now(), 'updated_at' => now()],
+            ['nama' => 'Surat Keterangan Domisili',   'slug' => 'surat-keterangan-domisili',   'deskripsi' => 'Surat keterangan tempat tinggal resmi.',          'syarat' => "KTP asli\nKartu Keluarga",              'prosedur' => self::PROSEDUR_LAYANAN, 'estimasi_waktu' => '1 hari kerja',   'biaya' => null, 'is_aktif' => true, 'urutan' => 1, 'created_at' => now(), 'updated_at' => now()],
+            ['nama' => 'Surat Keterangan Usaha',      'slug' => 'surat-keterangan-usaha',      'deskripsi' => 'SKU untuk pelaku usaha kecil dan menengah.',      'syarat' => "KTP asli\nFoto lokasi usaha",           'prosedur' => self::PROSEDUR_LAYANAN, 'estimasi_waktu' => '2 hari kerja',   'biaya' => null, 'is_aktif' => true, 'urutan' => 2, 'created_at' => now(), 'updated_at' => now()],
+            ['nama' => 'Surat Pengantar KTP / KK',    'slug' => 'surat-pengantar-ktp-kk',      'deskripsi' => 'Surat pengantar untuk pengurusan KTP dan KK.',    'syarat' => "Dokumen pendukung\nSurat pengantar RT",  'prosedur' => self::PROSEDUR_LAYANAN, 'estimasi_waktu' => '1 hari kerja',   'biaya' => null, 'is_aktif' => true, 'urutan' => 3, 'created_at' => now(), 'updated_at' => now()],
+            ['nama' => 'Surat Keterangan Tidak Mampu','slug' => 'surat-keterangan-tidak-mampu','deskripsi' => 'SKTM untuk keperluan sosial dan pendidikan.',     'syarat' => "KTP & KK\nSurat pengantar RT/RW",       'prosedur' => self::PROSEDUR_LAYANAN, 'estimasi_waktu' => '1–2 hari kerja', 'biaya' => null, 'is_aktif' => true, 'urutan' => 4, 'created_at' => now(), 'updated_at' => now()],
+            ['nama' => 'Izin Keramaian',               'slug' => 'izin-keramaian',               'deskripsi' => 'Izin penyelenggaraan kegiatan masyarakat.',       'syarat' => "Proposal kegiatan\nKTP penanggung jawab",'prosedur' => self::PROSEDUR_LAYANAN, 'estimasi_waktu' => '2–3 hari kerja', 'biaya' => null, 'is_aktif' => true, 'urutan' => 5, 'created_at' => now(), 'updated_at' => now()],
+            ['nama' => 'Surat Keterangan Kelahiran',   'slug' => 'surat-keterangan-kelahiran',   'deskripsi' => 'Surat pengantar laporan kelahiran ke Disdukcapil.','syarat' => "KTP orang tua\nKartu Keluarga",          'prosedur' => self::PROSEDUR_LAYANAN, 'estimasi_waktu' => '1 hari kerja',   'biaya' => null, 'is_aktif' => true, 'urutan' => 6, 'created_at' => now(), 'updated_at' => now()],
+            ['nama' => 'Surat Keterangan Kematian',    'slug' => 'surat-keterangan-kematian',    'deskripsi' => 'Surat keterangan untuk pengurusan akta kematian.', 'syarat' => "KTP almarhum\nKartu Keluarga",           'prosedur' => self::PROSEDUR_LAYANAN, 'estimasi_waktu' => '1 hari kerja',   'biaya' => null, 'is_aktif' => true, 'urutan' => 7, 'created_at' => now(), 'updated_at' => now()],
+            ['nama' => 'Surat Keterangan Pindah',      'slug' => 'surat-keterangan-pindah',      'deskripsi' => 'Surat pengantar pindah domisili antar desa/kota.', 'syarat' => "KTP & KK\nSurat pengantar RT/RW",        'prosedur' => self::PROSEDUR_LAYANAN, 'estimasi_waktu' => '2 hari kerja',   'biaya' => null, 'is_aktif' => true, 'urutan' => 8, 'created_at' => now(), 'updated_at' => now()],
         ]);
 
         Aparat::insert([
@@ -109,22 +111,12 @@ class DatabaseSeeder extends Seeder
 
         // Statistik — data kependudukan dan wilayah
         Statistik::insert([
-            // Kependudukan — label harus match query BerandaController
-            ['kategori' => 'kependudukan', 'kelompok' => 'umum',    'label' => 'Total Penduduk',    'kolom' => '',       'nilai' => 6842,  'satuan' => 'jiwa',  'tahun' => 2026, 'urutan' => 1, 'created_at' => now(), 'updated_at' => now()],
-            ['kategori' => 'kependudukan', 'kelompok' => 'umum',    'label' => 'Kepala Keluarga',   'kolom' => '',       'nilai' => 1920,  'satuan' => 'KK',    'tahun' => 2026, 'urutan' => 2, 'created_at' => now(), 'updated_at' => now()],
-            ['kategori' => 'kependudukan', 'kelompok' => 'umum',    'label' => 'Laki-laki',         'kolom' => '',       'nilai' => 3498,  'satuan' => 'jiwa',  'tahun' => 2026, 'urutan' => 3, 'created_at' => now(), 'updated_at' => now()],
-            ['kategori' => 'kependudukan', 'kelompok' => 'umum',    'label' => 'Perempuan',         'kolom' => '',       'nilai' => 3344,  'satuan' => 'jiwa',  'tahun' => 2026, 'urutan' => 4, 'created_at' => now(), 'updated_at' => now()],
+            // Kependudukan & Agama → lihat StatistikPendudukSeeder (dipanggil di bawah)
             // Wilayah (Poin B)
             ['kategori' => 'wilayah',      'kelompok' => 'umum',    'label' => 'Luas Wilayah',      'kolom' => '',       'nilai' => 184.5, 'satuan' => 'Ha',    'tahun' => 2026, 'urutan' => 1, 'created_at' => now(), 'updated_at' => now()],
             ['kategori' => 'wilayah',      'kelompok' => 'umum',    'label' => 'Jumlah Dusun',      'kolom' => '',       'nilai' => 4,     'satuan' => 'Dusun', 'tahun' => 2026, 'urutan' => 2, 'created_at' => now(), 'updated_at' => now()],
             ['kategori' => 'wilayah',      'kelompok' => 'umum',    'label' => 'Jumlah RT',         'kolom' => '',       'nilai' => 18,    'satuan' => 'RT',    'tahun' => 2026, 'urutan' => 3, 'created_at' => now(), 'updated_at' => now()],
             ['kategori' => 'wilayah',      'kelompok' => 'umum',    'label' => 'Jumlah RW',         'kolom' => '',       'nilai' => 6,     'satuan' => 'RW',    'tahun' => 2026, 'urutan' => 4, 'created_at' => now(), 'updated_at' => now()],
-            // Agama (Poin D) — ditampilkan tabel netral, bukan grafis
-            ['kategori' => 'agama',        'kelompok' => 'agama',   'label' => 'Islam',             'kolom' => 'jumlah', 'nilai' => 4120,  'satuan' => 'jiwa',  'tahun' => 2026, 'urutan' => 1, 'created_at' => now(), 'updated_at' => now()],
-            ['kategori' => 'agama',        'kelompok' => 'agama',   'label' => 'Katolik',           'kolom' => 'jumlah', 'nilai' => 1480,  'satuan' => 'jiwa',  'tahun' => 2026, 'urutan' => 2, 'created_at' => now(), 'updated_at' => now()],
-            ['kategori' => 'agama',        'kelompok' => 'agama',   'label' => 'Protestan',         'kolom' => 'jumlah', 'nilai' => 1102,  'satuan' => 'jiwa',  'tahun' => 2026, 'urutan' => 3, 'created_at' => now(), 'updated_at' => now()],
-            ['kategori' => 'agama',        'kelompok' => 'agama',   'label' => 'Hindu',             'kolom' => 'jumlah', 'nilai' => 90,    'satuan' => 'jiwa',  'tahun' => 2026, 'urutan' => 4, 'created_at' => now(), 'updated_at' => now()],
-            ['kategori' => 'agama',        'kelompok' => 'agama',   'label' => 'Buddha',            'kolom' => 'jumlah', 'nilai' => 50,    'satuan' => 'jiwa',  'tahun' => 2026, 'urutan' => 5, 'created_at' => now(), 'updated_at' => now()],
             // Pendidikan (Poin E)
             ['kategori' => 'pendidikan',   'kelompok' => 'pendidikan','label' => 'Tidak/Belum Sekolah','kolom' => 'jumlah','nilai' => 620,  'satuan' => 'jiwa',  'tahun' => 2026, 'urutan' => 1, 'created_at' => now(), 'updated_at' => now()],
             ['kategori' => 'pendidikan',   'kelompok' => 'pendidikan','label' => 'SD/Sederajat',     'kolom' => 'jumlah', 'nilai' => 2140, 'satuan' => 'jiwa',  'tahun' => 2026, 'urutan' => 2, 'created_at' => now(), 'updated_at' => now()],
@@ -138,6 +130,7 @@ class DatabaseSeeder extends Seeder
             ['kategori' => 'pekerjaan',    'kelompok' => 'pekerjaan','label' => 'PNS/TNI/Polri',     'kolom' => 'jumlah', 'nilai' => 142,  'satuan' => 'jiwa',  'tahun' => 2026, 'urutan' => 4, 'created_at' => now(), 'updated_at' => now()],
             ['kategori' => 'pekerjaan',    'kelompok' => 'pekerjaan','label' => 'Lainnya',           'kolom' => 'jumlah', 'nilai' => 460,  'satuan' => 'jiwa',  'tahun' => 2026, 'urutan' => 5, 'created_at' => now(), 'updated_at' => now()],
         ]);
+        $this->call(StatistikPendudukSeeder::class);
 
         $apbdes = Apbdes::create(['tahun' => 2026, 'keterangan' => 'APBDes Desa Marga Mulya Tahun Anggaran 2026']);
 
