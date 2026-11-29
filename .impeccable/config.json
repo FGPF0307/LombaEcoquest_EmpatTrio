@@ -8,6 +8,15 @@
         "value": "fraunces",
         "createdAt": "2026-11-27T06:21:17.236Z",
         "reason": "project spec (file.md) explicitly requires Fraunces as the serif display font"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "C:/Users/HP/Downloads/LombaEcoquest_EmpatTrio/public/css/style.css"
+        ],
+        "createdAt": "2026-11-29T13:49:36.633Z",
+        "reason": "False positives: L172 is decorative portrait photo frame (not a card), L191/L366/L367 are semantic callout/alert left-border patterns (accessibility standard), L120 is a horizontal bottom-of-hero accent line; all predate this session"
       }
     ]
   }

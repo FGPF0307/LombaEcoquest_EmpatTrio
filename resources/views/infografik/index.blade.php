@@ -50,11 +50,14 @@
 <div class="tabs-bar" role="tablist" style="position:sticky;top:72px;background:#fff;z-index:90;border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap">
   <div class="container" style="display:flex;gap:0">
     @foreach([
-      'kependudukan' => 'Kependudukan',
-      'kesehatan'    => 'Kesehatan',
-      'pertanian'    => 'Pertanian',
-      'ekonomi'      => 'Ekonomi',
-      'wilayah'      => 'Wilayah',
+      'kependudukan'  => 'Kependudukan',
+      'kesehatan'     => 'Kesehatan',
+      'pertanian'     => 'Pertanian',
+      'ekonomi'       => 'Ekonomi',
+      'pendidikan'    => 'Pendidikan',
+      'agama'         => 'Agama',
+      'pemerintahan'  => 'Pemerintahan',
+      'wilayah'       => 'Wilayah',
     ] as $key => $label)
     @if($statistik->where('kategori', $key)->count())
     <button data-tab="{{ $key }}" role="tab" aria-selected="false"
@@ -481,45 +484,258 @@
     </div>
     @endif
 
-    {{-- ===== WILAYAH ===== --}}
-    @php $wil = $statistik->where('kategori','wilayah')->sortBy('urutan'); @endphp
-    @if($wil->count())
-    <div data-panel="wilayah" hidden>
+    {{-- ===== PENDIDIKAN ===== --}}
+    @php
+      $pdd = $statistik->where('kategori','pendidikan')->sortBy('urutan');
+      $pddNegeri    = $pdd->where('kelompok','sekolah_negeri');
+      $pddSwasta    = $pdd->where('kelompok','sekolah_swasta');
+      $pddNonFormal = $pdd->where('kelompok','non_formal');
+      $pddLuar      = $pdd->where('kelompok','luar_sekolah');
+    @endphp
+    @if($pdd->count())
+    <div data-panel="pendidikan" hidden>
       <div class="info-title-row">
-        <span class="info-category-label">Geografis</span>
-        <h2 class="info-h2">Data Wilayah</h2>
+        <span class="info-category-label">Statistik Desa</span>
+        <h2 class="info-h2">Data Pendidikan</h2>
       </div>
 
+      {{-- Sekolah Negeri --}}
+      @if($pddNegeri->count())
       <div class="info-card reveal">
-        <div class="info-card-head">
-          <div class="info-card-title">
-            <svg class="ic" viewBox="0 0 24 24" style="width:18px;height:18px">{!! config('icons.table','') !!}</svg>
-            Tabel Wilayah
-          </div>
-        </div>
+        <div class="info-card-head"><div class="info-card-title">Sekolah Negeri per Jenjang</div></div>
         <div class="stat-table-wrap">
           <table class="stat-table">
-            <thead>
-              <tr>
-                <th style="width:50px">NO</th>
-                <th>KELOMPOK</th>
-                <th class="num">NILAI</th>
-                <th class="num">SATUAN</th>
-              </tr>
-            </thead>
+            <thead><tr><th style="width:40px">NO</th><th>KETERANGAN</th><th class="num">JUMLAH</th><th class="num">SATUAN</th></tr></thead>
             <tbody>
-              @foreach($wil as $s)
-              <tr>
-                <td>{{ $loop->iteration }}</td>
-                <td>{{ $s->label }}</td>
-                <td class="num">{{ number_format($s->nilai, 2) }}</td>
-                <td class="pct">{{ $s->satuan ?? '-' }}</td>
-              </tr>
+              @foreach($pddNegeri as $s)
+              <tr><td>{{ $loop->iteration }}</td><td>{{ $s->label }}</td><td class="num">{{ number_format($s->nilai,0,',','.') }}</td><td class="pct">{{ $s->satuan }}</td></tr>
               @endforeach
             </tbody>
           </table>
         </div>
       </div>
+      @endif
+
+      {{-- Sekolah Swasta --}}
+      @if($pddSwasta->count())
+      <div class="info-card reveal">
+        <div class="info-card-head"><div class="info-card-title">Sekolah Swasta per Jenjang</div></div>
+        <div class="stat-table-wrap">
+          <table class="stat-table">
+            <thead><tr><th style="width:40px">NO</th><th>KETERANGAN</th><th class="num">JUMLAH</th><th class="num">SATUAN</th></tr></thead>
+            <tbody>
+              @foreach($pddSwasta as $s)
+              <tr><td>{{ $loop->iteration }}</td><td>{{ $s->label }}</td><td class="num">{{ number_format($s->nilai,0,',','.') }}</td><td class="pct">{{ $s->satuan }}</td></tr>
+              @endforeach
+            </tbody>
+          </table>
+        </div>
+      </div>
+      @endif
+
+      {{-- Pendidikan Non-Formal --}}
+      @if($pddNonFormal->count())
+      <div class="info-card reveal">
+        <div class="info-card-head"><div class="info-card-title">Lembaga Pendidikan Non-Formal</div></div>
+        <div class="stat-table-wrap">
+          <table class="stat-table">
+            <thead><tr><th style="width:40px">NO</th><th>JENIS LEMBAGA</th><th class="num">JUMLAH</th><th class="num">SATUAN</th></tr></thead>
+            <tbody>
+              @foreach($pddNonFormal as $s)
+              <tr><td>{{ $loop->iteration }}</td><td>{{ $s->label }}</td><td class="num">{{ number_format($s->nilai,0,',','.') }}</td><td class="pct">{{ $s->satuan }}</td></tr>
+              @endforeach
+            </tbody>
+            <tfoot><tr><td colspan="2">TOTAL</td><td class="num">{{ number_format($pddNonFormal->sum('nilai'),0,',','.') }}</td><td class="pct">lembaga</td></tr></tfoot>
+          </table>
+        </div>
+      </div>
+      @endif
+
+      {{-- Pendidikan Luar Sekolah --}}
+      @if($pddLuar->count())
+      <div class="info-card reveal">
+        <div class="info-card-head"><div class="info-card-title">Pendidikan Luar Sekolah (Kejar Paket)</div></div>
+        <div class="stat-table-wrap">
+          <table class="stat-table">
+            <thead><tr><th style="width:40px">NO</th><th>PROGRAM</th><th class="num">JUMLAH</th><th class="num">SATUAN</th></tr></thead>
+            <tbody>
+              @foreach($pddLuar as $s)
+              <tr><td>{{ $loop->iteration }}</td><td>{{ $s->label }}</td><td class="num">{{ number_format($s->nilai,0,',','.') }}</td><td class="pct">{{ $s->satuan }}</td></tr>
+              @endforeach
+            </tbody>
+          </table>
+        </div>
+      </div>
+      @endif
+    </div>
+    @endif
+
+    {{-- ===== AGAMA ===== --}}
+    @php
+      $agm      = $statistik->where('kategori','agama')->sortBy('urutan');
+      $agmIbadah= $agm->where('kelompok','fasilitas_ibadah');
+    @endphp
+    @if($agm->count())
+    <div data-panel="agama" hidden>
+      <div class="info-title-row">
+        <span class="info-category-label">Statistik Desa</span>
+        <h2 class="info-h2">Data Agama &amp; Fasilitas Ibadah</h2>
+      </div>
+
+      @if($agmIbadah->count())
+      <div class="info-card reveal">
+        <div class="info-card-head"><div class="info-card-title">Fasilitas Ibadah</div></div>
+        <div class="stat-table-wrap">
+          <table class="stat-table">
+            <thead><tr><th style="width:40px">NO</th><th>JENIS TEMPAT IBADAH</th><th class="num">JUMLAH</th><th class="num">SATUAN</th></tr></thead>
+            <tbody>
+              @foreach($agmIbadah as $s)
+              <tr><td>{{ $loop->iteration }}</td><td>{{ $s->label }}</td><td class="num">{{ number_format($s->nilai,0,',','.') }}</td><td class="pct">{{ $s->satuan }}</td></tr>
+              @endforeach
+            </tbody>
+            <tfoot><tr><td colspan="2">TOTAL</td><td class="num">{{ number_format($agmIbadah->sum('nilai'),0,',','.') }}</td><td class="pct">unit</td></tr></tfoot>
+          </table>
+        </div>
+      </div>
+      @endif
+
+      <p class="reveal" style="font-size:.85rem;color:var(--mut);margin-top:.5rem">Data distribusi pemeluk agama tersedia di tab <strong>Kependudukan</strong>.</p>
+    </div>
+    @endif
+
+    {{-- ===== PEMERINTAHAN ===== --}}
+    @php
+      $pem        = $statistik->where('kategori','pemerintahan')->sortBy('urutan');
+      $pemKeamanan= $pem->where('kelompok','keamanan');
+    @endphp
+    @if($pem->count())
+    <div data-panel="pemerintahan" hidden>
+      <div class="info-title-row">
+        <span class="info-category-label">Statistik Desa</span>
+        <h2 class="info-h2">Pemerintahan &amp; Keamanan</h2>
+      </div>
+
+      @if($pemKeamanan->count())
+      <div class="info-card reveal">
+        <div class="info-card-head"><div class="info-card-title">Keamanan &amp; Linmas</div></div>
+        <div class="stat-table-wrap">
+          <table class="stat-table">
+            <thead><tr><th style="width:40px">NO</th><th>KETERANGAN</th><th class="num">JUMLAH</th><th class="num">SATUAN</th></tr></thead>
+            <tbody>
+              @foreach($pemKeamanan as $s)
+              <tr><td>{{ $loop->iteration }}</td><td>{{ $s->label }}</td><td class="num">{{ number_format($s->nilai,0,',','.') }}</td><td class="pct">{{ $s->satuan }}</td></tr>
+              @endforeach
+            </tbody>
+          </table>
+        </div>
+      </div>
+      @endif
+    </div>
+    @endif
+
+    {{-- ===== WILAYAH ===== --}}
+    @php
+      $wil = $statistik->where('kategori','wilayah')->sortBy('urutan');
+      $wilUmum      = $wil->where('kelompok','umum');
+      $wilPenggunaan= $wil->where('kelompok','penggunaan');
+      $wilJalan     = $wil->where('kelompok','jalan');
+      $wilPermukaan = $wil->where('kelompok','permukaan');
+    @endphp
+    @if($wil->count())
+    <div data-panel="wilayah" hidden>
+      <div class="info-title-row">
+        <span class="info-category-label">Geografis</span>
+        <h2 class="info-h2">Data Wilayah &amp; Infrastruktur</h2>
+      </div>
+
+      {{-- Ringkasan Wilayah --}}
+      @if($wilUmum->count())
+      <div class="info-card reveal">
+        <div class="info-card-head"><div class="info-card-title">Ringkasan Wilayah</div></div>
+        <div class="stat-table-wrap">
+          <table class="stat-table">
+            <thead><tr><th style="width:40px">NO</th><th>KETERANGAN</th><th class="num">NILAI</th><th class="num">SATUAN</th></tr></thead>
+            <tbody>
+              @foreach($wilUmum as $s)
+              <tr><td>{{ $loop->iteration }}</td><td>{{ $s->label }}</td><td class="num">{{ number_format($s->nilai,2,',','.') }}</td><td class="pct">{{ $s->satuan }}</td></tr>
+              @endforeach
+            </tbody>
+          </table>
+        </div>
+      </div>
+      @endif
+
+      {{-- Penggunaan Lahan --}}
+      @if($wilPenggunaan->count())
+      <div class="info-card reveal">
+        <div class="info-card-head"><div class="info-card-title">Penggunaan Lahan</div></div>
+        <div class="stat-table-wrap">
+          <table class="stat-table">
+            <thead><tr><th style="width:40px">NO</th><th>JENIS PENGGUNAAN</th><th class="num">LUAS (Ha)</th></tr></thead>
+            <tbody>
+              @foreach($wilPenggunaan as $s)
+              <tr><td>{{ $loop->iteration }}</td><td>{{ $s->label }}</td><td class="num">{{ number_format($s->nilai,2,',','.') }}</td></tr>
+              @endforeach
+            </tbody>
+            <tfoot><tr><td colspan="2">TOTAL</td><td class="num">{{ number_format($wilPenggunaan->sum('nilai'),2,',','.') }}</td></tr></tfoot>
+          </table>
+        </div>
+      </div>
+      @endif
+
+      {{-- Panjang Jalan per Jenis --}}
+      @if($wilJalan->count())
+      @php $totJalan = $wilJalan->sum('nilai'); @endphp
+      <div class="info-card reveal">
+        <div class="info-card-head">
+          <div class="info-card-title">Panjang Jalan per Jenis</div>
+          <div class="chart-toggle">
+            <button class="active" onclick="showChart('wil_jalan','bar',this)">Bar</button>
+            <button onclick="showChart('wil_jalan','pie',this)">Pie</button>
+          </div>
+        </div>
+        <div class="chart-wrap" style="position:relative;height:280px"><canvas id="wil_jalan-canvas"></canvas></div>
+        <div class="stat-table-wrap" style="border-top:1px solid var(--line)">
+          <table class="stat-table">
+            <thead><tr><th style="width:40px">NO</th><th>JENIS JALAN</th><th class="num">PANJANG (Km)</th></tr></thead>
+            <tbody>
+              @foreach($wilJalan as $s)
+              <tr><td>{{ $loop->iteration }}</td><td>{{ $s->label }}</td><td class="num">{{ number_format($s->nilai,2,',','.') }}</td></tr>
+              @endforeach
+            </tbody>
+            <tfoot><tr><td colspan="2">TOTAL</td><td class="num">{{ number_format($totJalan,2,',','.') }}</td></tr></tfoot>
+          </table>
+        </div>
+      </div>
+      <script>window['_wil_jalanData']={labels:@json($wilJalan->pluck('label')->values()),values:@json($wilJalan->pluck('nilai')->map(fn($v)=>(float)$v)->values())};</script>
+      @endif
+
+      {{-- Jenis Permukaan Jalan --}}
+      @if($wilPermukaan->count())
+      @php $totPermukaan = $wilPermukaan->sum('nilai'); @endphp
+      <div class="info-card reveal">
+        <div class="info-card-head">
+          <div class="info-card-title">Jenis Permukaan Jalan</div>
+          <div class="chart-toggle">
+            <button class="active" onclick="showChart('wil_permukaan','pie',this)">Pie</button>
+            <button onclick="showChart('wil_permukaan','bar',this)">Bar</button>
+          </div>
+        </div>
+        <div class="chart-wrap" style="position:relative;height:280px"><canvas id="wil_permukaan-canvas"></canvas></div>
+        <div class="stat-table-wrap" style="border-top:1px solid var(--line)">
+          <table class="stat-table">
+            <thead><tr><th style="width:40px">NO</th><th>JENIS PERMUKAAN</th><th class="num">PANJANG (Km)</th><th class="num">%</th></tr></thead>
+            <tbody>
+              @foreach($wilPermukaan as $s)
+              <tr><td>{{ $loop->iteration }}</td><td>{{ $s->label }}</td><td class="num">{{ number_format($s->nilai,2,',','.') }}</td><td class="pct">{{ $totPermukaan>0?number_format($s->nilai/$totPermukaan*100,1,',','.'):'0,0' }}%</td></tr>
+              @endforeach
+            </tbody>
+            <tfoot><tr><td colspan="2">TOTAL</td><td class="num">{{ number_format($totPermukaan,2,',','.') }}</td><td class="pct">100,0%</td></tr></tfoot>
+          </table>
+        </div>
+      </div>
+      <script>window['_wil_permukaanData']={labels:@json($wilPermukaan->pluck('label')->values()),values:@json($wilPermukaan->pluck('nilai')->map(fn($v)=>(float)$v)->values())};</script>
+      @endif
     </div>
     @endif
 
@@ -633,6 +849,7 @@ const _panelPrefix = {
   kesehatan:    ['kes_tenaga'],
   pertanian:    ['tani_ternak', 'tani_unggas'],
   ekonomi:      ['eko_ind_besar', 'eko_ind_kecil', 'eko_keuangan', 'eko_dagang'],
+  wilayah:      ['wil_jalan', 'wil_permukaan'],
 };
 
 document.addEventListener('DOMContentLoaded', () => {

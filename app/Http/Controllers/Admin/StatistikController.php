@@ -23,6 +23,18 @@ class StatistikController extends Controller
         'pekerjaan|pekerjaan'        => ['judul' => 'Mata Pencaharian',             'ket' => 'Grafik Mata Pencaharian.',                             'kolom' => 'jumlah', 'grafik' => true],
         'agama|agama'                => ['judul' => 'Agama',                        'ket' => 'Grafik Agama.',                                        'kolom' => 'jumlah', 'grafik' => true],
         'wilayah|umum'               => ['judul' => 'Data Wilayah',                 'ket' => 'Tabel di tab Wilayah.',                                'kolom' => '',       'grafik' => false],
+        'wilayah|penggunaan'         => ['judul' => 'Penggunaan Lahan',             'ket' => 'Luas lahan menurut penggunaan (Ha).',                   'kolom' => '',       'grafik' => false],
+        'wilayah|jalan'              => ['judul' => 'Panjang Jalan per Jenis',      'ket' => 'Grafik Panjang Jalan per Jenis (Km).',                 'kolom' => 'jumlah', 'grafik' => true],
+        'wilayah|permukaan'          => ['judul' => 'Jenis Permukaan Jalan',        'ket' => 'Grafik Jenis Permukaan Jalan (Km).',                   'kolom' => 'jumlah', 'grafik' => true],
+        // B. Pemerintahan
+        'pemerintahan|keamanan'      => ['judul' => 'Keamanan & Linmas',            'ket' => 'Jumlah polisi, Linmas, dan pos kamling.',              'kolom' => '',       'grafik' => false],
+        // D. Agama
+        'agama|fasilitas_ibadah'     => ['judul' => 'Fasilitas Ibadah',             'ket' => 'Jumlah tempat ibadah di desa.',                        'kolom' => '',       'grafik' => false],
+        // E. Pendidikan
+        'pendidikan|sekolah_negeri'  => ['judul' => 'Sekolah Negeri per Jenjang',   'ket' => 'Jumlah sekolah, guru, murid, dan kelas (negeri).',     'kolom' => '',       'grafik' => false],
+        'pendidikan|sekolah_swasta'  => ['judul' => 'Sekolah Swasta per Jenjang',   'ket' => 'Jumlah sekolah, guru, murid, dan kelas (swasta).',     'kolom' => '',       'grafik' => false],
+        'pendidikan|non_formal'      => ['judul' => 'Lembaga Pendidikan Non-Formal','ket' => 'Lembaga pendidikan non-formal dan jumlah murid.',      'kolom' => '',       'grafik' => false],
+        'pendidikan|luar_sekolah'    => ['judul' => 'Pendidikan Luar Sekolah',      'ket' => 'Paket A, B, C dan peserta kejar paket.',               'kolom' => '',       'grafik' => false],
         // F. Kesehatan
         'kesehatan|fasilitas'        => ['judul' => 'Fasilitas Kesehatan',          'ket' => 'Jumlah unit fasilitas kesehatan di desa.',             'kolom' => '',       'grafik' => false],
         'kesehatan|tenaga'           => ['judul' => 'Tenaga Kesehatan',             'ket' => 'Grafik Jumlah Tenaga Kesehatan.',                      'kolom' => 'jumlah', 'grafik' => true],
