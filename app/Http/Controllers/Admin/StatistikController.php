@@ -15,14 +15,32 @@ class StatistikController extends Controller
      * key = "kategori|kelompok" (kelompok '*' = semua kelompok di kategori itu)
      */
     public const GRUP = [
-        'kependudukan|umum'          => ['judul' => 'Ringkasan Kependudukan',     'ket' => 'Kotak ringkasan di atas grafik (tidak masuk grafik).', 'kolom' => '',       'grafik' => false],
-        'kependudukan|jenis_kelamin' => ['judul' => 'Jenis Kelamin',              'ket' => 'Grafik Perbandingan Jenis Kelamin.',                   'kolom' => 'jumlah', 'grafik' => true],
-        'kependudukan|rentang_umur'  => ['judul' => 'Rentang Umur',               'ket' => 'Grafik Rentang Umur.',                                 'kolom' => 'jumlah', 'grafik' => true],
-        'kependudukan|kategori_umur' => ['judul' => 'Kategori Umur',              'ket' => 'Grafik Kategori Umur.',                                'kolom' => 'jumlah', 'grafik' => true],
-        'pendidikan|pendidikan'      => ['judul' => 'Tingkat Pendidikan',         'ket' => 'Grafik Tingkat Pendidikan.',                           'kolom' => 'jumlah', 'grafik' => true],
-        'pekerjaan|pekerjaan'        => ['judul' => 'Mata Pencaharian',           'ket' => 'Grafik Mata Pencaharian.',                             'kolom' => 'jumlah', 'grafik' => true],
-        'agama|agama'                => ['judul' => 'Agama',                      'ket' => 'Grafik Agama.',                                        'kolom' => 'jumlah', 'grafik' => true],
-        'wilayah|umum'               => ['judul' => 'Data Wilayah',               'ket' => 'Tabel di tab Wilayah.',                                'kolom' => '',       'grafik' => false],
+        'kependudukan|umum'          => ['judul' => 'Ringkasan Kependudukan',       'ket' => 'Kotak ringkasan di atas grafik (tidak masuk grafik).', 'kolom' => '',       'grafik' => false],
+        'kependudukan|jenis_kelamin' => ['judul' => 'Jenis Kelamin',                'ket' => 'Grafik Perbandingan Jenis Kelamin.',                   'kolom' => 'jumlah', 'grafik' => true],
+        'kependudukan|rentang_umur'  => ['judul' => 'Rentang Umur',                 'ket' => 'Grafik Rentang Umur.',                                 'kolom' => 'jumlah', 'grafik' => true],
+        'kependudukan|kategori_umur' => ['judul' => 'Kategori Umur',                'ket' => 'Grafik Kategori Umur.',                                'kolom' => 'jumlah', 'grafik' => true],
+        'pendidikan|pendidikan'      => ['judul' => 'Tingkat Pendidikan',           'ket' => 'Grafik Tingkat Pendidikan.',                           'kolom' => 'jumlah', 'grafik' => true],
+        'pekerjaan|pekerjaan'        => ['judul' => 'Mata Pencaharian',             'ket' => 'Grafik Mata Pencaharian.',                             'kolom' => 'jumlah', 'grafik' => true],
+        'agama|agama'                => ['judul' => 'Agama',                        'ket' => 'Grafik Agama.',                                        'kolom' => 'jumlah', 'grafik' => true],
+        'wilayah|umum'               => ['judul' => 'Data Wilayah',                 'ket' => 'Tabel di tab Wilayah.',                                'kolom' => '',       'grafik' => false],
+        // F. Kesehatan
+        'kesehatan|fasilitas'        => ['judul' => 'Fasilitas Kesehatan',          'ket' => 'Jumlah unit fasilitas kesehatan di desa.',             'kolom' => '',       'grafik' => false],
+        'kesehatan|tenaga'           => ['judul' => 'Tenaga Kesehatan',             'ket' => 'Grafik Jumlah Tenaga Kesehatan.',                      'kolom' => 'jumlah', 'grafik' => true],
+        'kesehatan|imunisasi'        => ['judul' => 'Imunisasi & Gizi Balita',      'ket' => 'Data imunisasi bayi dan status gizi balita.',          'kolom' => '',       'grafik' => false],
+        'kesehatan|sanitasi'         => ['judul' => 'Sanitasi & Air Bersih',        'ket' => 'Sumber air bersih, jenis rumah, jamban, bahan bakar.', 'kolom' => '',       'grafik' => false],
+        'kesehatan|kb'               => ['judul' => 'Program KB & Pasangan Usia Subur', 'ket' => 'Data peserta KB aktif dan pasangan usia subur.',   'kolom' => '',       'grafik' => false],
+        // G. Pertanian & Peternakan
+        'pertanian|pengairan'        => ['judul' => 'Pengairan Sawah',              'ket' => 'Luas dan jenis pengairan sawah (Ha).',                 'kolom' => '',       'grafik' => false],
+        'pertanian|produksi'         => ['judul' => 'Luas Panen & Produksi',        'ket' => 'Luas panen dan produksi komoditas pertanian.',         'kolom' => '',       'grafik' => false],
+        'pertanian|kelompok_tani'    => ['judul' => 'Kelompok Tani',                'ket' => 'Jumlah kelompok tani dan anggota aktif.',              'kolom' => '',       'grafik' => false],
+        'pertanian|ternak'           => ['judul' => 'Populasi Ternak Besar',        'ket' => 'Grafik Populasi Ternak Besar (Sapi, Kerbau, Kambing).','kolom' => 'jumlah', 'grafik' => true],
+        'pertanian|unggas'           => ['judul' => 'Populasi Unggas',              'ket' => 'Grafik Populasi Unggas (Ayam, Itik, Puyuh).',          'kolom' => 'jumlah', 'grafik' => true],
+        // H. Ekonomi
+        'ekonomi|industri_besar'     => ['judul' => 'Industri Menengah/Besar',      'ket' => 'Grafik Jumlah Unit Industri Menengah/Besar per Jenis.','kolom' => 'jumlah', 'grafik' => true],
+        'ekonomi|industri_kecil'     => ['judul' => 'Industri Kecil & Kerajinan',   'ket' => 'Grafik Industri Kecil dan Kerajinan Rumah Tangga.',   'kolom' => 'jumlah', 'grafik' => true],
+        'ekonomi|keuangan'           => ['judul' => 'Lembaga Keuangan',             'ket' => 'Grafik Jumlah Lembaga Keuangan di Desa.',              'kolom' => 'jumlah', 'grafik' => true],
+        'ekonomi|perdagangan'        => ['judul' => 'Sarana Perdagangan',           'ket' => 'Grafik Jumlah Sarana Perdagangan.',                    'kolom' => 'jumlah', 'grafik' => true],
+        'ekonomi|pajak_listrik'      => ['judul' => 'Penerimaan PBB & Listrik',     'ket' => 'Penerimaan PBB dan penggunaan listrik rumah tangga.',  'kolom' => '',       'grafik' => false],
     ];
 
     public function index()

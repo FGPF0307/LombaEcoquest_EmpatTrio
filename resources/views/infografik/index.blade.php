@@ -44,13 +44,16 @@
 
 @section('content')
 
-<x-page-hero title="Infografis Desa" sub="Data statistik kependudukan, wilayah, dan sosial {{ $desa->nama_desa ?? '' }}" icon="chart" />
+<x-page-hero title="Infografis Desa" sub="Data statistik kependudukan, kesehatan, pertanian, ekonomi, dan wilayah {{ $desa->nama_desa ?? '' }}" icon="chart" />
 
 {{-- Tab Bar --}}
 <div class="tabs-bar" role="tablist" style="position:sticky;top:72px;background:#fff;z-index:90;border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap">
   <div class="container" style="display:flex;gap:0">
     @foreach([
       'kependudukan' => 'Kependudukan',
+      'kesehatan'    => 'Kesehatan',
+      'pertanian'    => 'Pertanian',
+      'ekonomi'      => 'Ekonomi',
       'wilayah'      => 'Wilayah',
     ] as $key => $label)
     @if($statistik->where('kategori', $key)->count())
@@ -164,6 +167,317 @@
       };
       </script>
       @endforeach
+    </div>
+    @endif
+
+    {{-- ===== KESEHATAN (F) ===== --}}
+    @php $kes = $statistik->where('kategori','kesehatan')->sortBy('urutan'); @endphp
+    @if($kes->count())
+    <div data-panel="kesehatan" hidden>
+      <div class="info-title-row">
+        <span class="info-category-label">Statistik Desa</span>
+        <h2 class="info-h2">Data Kesehatan</h2>
+      </div>
+
+      @php
+        $kesTenaga = $kes->where('kelompok','tenaga');
+        $kesFasilitas = $kes->where('kelompok','fasilitas');
+        $kesImunisasi = $kes->where('kelompok','imunisasi');
+        $kesSanitasi  = $kes->where('kelompok','sanitasi');
+        $kesKb        = $kes->where('kelompok','kb');
+      @endphp
+
+      {{-- Grafik Tenaga Kesehatan --}}
+      @if($kesTenaga->count())
+      @php $tot = $kesTenaga->sum('nilai'); @endphp
+      <div class="info-card reveal">
+        <div class="info-card-head">
+          <div class="info-card-title">Tenaga Kesehatan</div>
+          <div class="chart-toggle">
+            <button class="active" onclick="showChart('kes_tenaga','pie',this)">Pie</button>
+            <button onclick="showChart('kes_tenaga','bar',this)">Bar</button>
+          </div>
+        </div>
+        <div class="chart-wrap" style="position:relative;height:280px"><canvas id="kes_tenaga-canvas"></canvas></div>
+        <div class="stat-table-wrap" style="border-top:1px solid var(--line)">
+          <table class="stat-table">
+            <thead><tr><th style="width:40px">NO</th><th>TENAGA</th><th class="num">JUMLAH</th><th class="num">SATUAN</th></tr></thead>
+            <tbody>
+              @foreach($kesTenaga as $s)
+              <tr><td>{{ $loop->iteration }}</td><td>{{ $s->label }}</td><td class="num">{{ number_format($s->nilai,0,',','.') }}</td><td class="pct">{{ $s->satuan }}</td></tr>
+              @endforeach
+            </tbody>
+            <tfoot><tr><td colspan="2">TOTAL</td><td class="num">{{ number_format($tot,0,',','.') }}</td><td></td></tr></tfoot>
+          </table>
+        </div>
+      </div>
+      <script>window['_kes_tenagaData']={labels:@json($kesTenaga->pluck('label')->values()),values:@json($kesTenaga->pluck('nilai')->map(fn($v)=>(float)$v)->values())};</script>
+      @endif
+
+      {{-- Tabel Fasilitas Kesehatan --}}
+      @if($kesFasilitas->count())
+      <div class="info-card reveal">
+        <div class="info-card-head"><div class="info-card-title">Fasilitas Kesehatan</div></div>
+        <div class="stat-table-wrap">
+          <table class="stat-table">
+            <thead><tr><th style="width:40px">NO</th><th>FASILITAS</th><th class="num">JUMLAH</th><th class="num">SATUAN</th></tr></thead>
+            <tbody>
+              @foreach($kesFasilitas as $s)
+              <tr><td>{{ $loop->iteration }}</td><td>{{ $s->label }}</td><td class="num">{{ number_format($s->nilai,0,',','.') }}</td><td class="pct">{{ $s->satuan }}</td></tr>
+              @endforeach
+            </tbody>
+          </table>
+        </div>
+      </div>
+      @endif
+
+      {{-- Tabel Imunisasi & Gizi Balita --}}
+      @if($kesImunisasi->count())
+      <div class="info-card reveal">
+        <div class="info-card-head"><div class="info-card-title">Imunisasi &amp; Gizi Balita</div></div>
+        <div class="stat-table-wrap">
+          <table class="stat-table">
+            <thead><tr><th style="width:40px">NO</th><th>INDIKATOR</th><th class="num">JUMLAH</th><th class="num">SATUAN</th></tr></thead>
+            <tbody>
+              @foreach($kesImunisasi as $s)
+              <tr><td>{{ $loop->iteration }}</td><td>{{ $s->label }}</td><td class="num">{{ number_format($s->nilai,0,',','.') }}</td><td class="pct">{{ $s->satuan }}</td></tr>
+              @endforeach
+            </tbody>
+          </table>
+        </div>
+      </div>
+      @endif
+
+      {{-- Tabel Sanitasi & Air Bersih --}}
+      @if($kesSanitasi->count())
+      <div class="info-card reveal">
+        <div class="info-card-head"><div class="info-card-title">Sanitasi &amp; Air Bersih</div></div>
+        <div class="stat-table-wrap">
+          <table class="stat-table">
+            <thead><tr><th style="width:40px">NO</th><th>INDIKATOR</th><th class="num">JUMLAH</th><th class="num">SATUAN</th></tr></thead>
+            <tbody>
+              @foreach($kesSanitasi as $s)
+              <tr><td>{{ $loop->iteration }}</td><td>{{ $s->label }}</td><td class="num">{{ number_format($s->nilai,0,',','.') }}</td><td class="pct">{{ $s->satuan }}</td></tr>
+              @endforeach
+            </tbody>
+          </table>
+        </div>
+      </div>
+      @endif
+
+      {{-- Tabel Program KB --}}
+      @if($kesKb->count())
+      <div class="info-card reveal">
+        <div class="info-card-head"><div class="info-card-title">Program KB &amp; Pasangan Usia Subur</div></div>
+        <div class="stat-table-wrap">
+          <table class="stat-table">
+            <thead><tr><th style="width:40px">NO</th><th>INDIKATOR</th><th class="num">JUMLAH</th><th class="num">SATUAN</th></tr></thead>
+            <tbody>
+              @foreach($kesKb as $s)
+              <tr><td>{{ $loop->iteration }}</td><td>{{ $s->label }}</td><td class="num">{{ number_format($s->nilai,0,',','.') }}</td><td class="pct">{{ $s->satuan }}</td></tr>
+              @endforeach
+            </tbody>
+          </table>
+        </div>
+      </div>
+      @endif
+    </div>
+    @endif
+
+    {{-- ===== PERTANIAN & PETERNAKAN (G) ===== --}}
+    @php $tani = $statistik->where('kategori','pertanian')->sortBy('urutan'); @endphp
+    @if($tani->count())
+    <div data-panel="pertanian" hidden>
+      <div class="info-title-row">
+        <span class="info-category-label">Statistik Desa</span>
+        <h2 class="info-h2">Data Pertanian &amp; Peternakan</h2>
+      </div>
+
+      @php
+        $taniPengairan   = $tani->where('kelompok','pengairan');
+        $taniProduksi    = $tani->where('kelompok','produksi');
+        $taniKelompok    = $tani->where('kelompok','kelompok_tani');
+        $taniTernak      = $tani->where('kelompok','ternak');
+        $taniUnggas      = $tani->where('kelompok','unggas');
+      @endphp
+
+      {{-- Tabel Pengairan Sawah --}}
+      @if($taniPengairan->count())
+      <div class="info-card reveal">
+        <div class="info-card-head"><div class="info-card-title">Pengairan Sawah</div></div>
+        <div class="stat-table-wrap">
+          <table class="stat-table">
+            <thead><tr><th style="width:40px">NO</th><th>JENIS PENGAIRAN</th><th class="num">LUAS (Ha)</th></tr></thead>
+            <tbody>
+              @foreach($taniPengairan as $s)
+              <tr><td>{{ $loop->iteration }}</td><td>{{ $s->label }}</td><td class="num">{{ number_format($s->nilai,2,',','.') }}</td></tr>
+              @endforeach
+            </tbody>
+            <tfoot><tr><td colspan="2">TOTAL</td><td class="num">{{ number_format($taniPengairan->sum('nilai'),2,',','.') }}</td></tr></tfoot>
+          </table>
+        </div>
+      </div>
+      @endif
+
+      {{-- Tabel Luas Panen & Produksi --}}
+      @if($taniProduksi->count())
+      <div class="info-card reveal">
+        <div class="info-card-head"><div class="info-card-title">Luas Panen &amp; Produksi</div></div>
+        <div class="stat-table-wrap">
+          <table class="stat-table">
+            <thead><tr><th style="width:40px">NO</th><th>KOMODITAS</th><th class="num">NILAI</th><th class="num">SATUAN</th></tr></thead>
+            <tbody>
+              @foreach($taniProduksi as $s)
+              <tr><td>{{ $loop->iteration }}</td><td>{{ $s->label }}</td><td class="num">{{ number_format($s->nilai,2,',','.') }}</td><td class="pct">{{ $s->satuan }}</td></tr>
+              @endforeach
+            </tbody>
+          </table>
+        </div>
+      </div>
+      @endif
+
+      {{-- Tabel Kelompok Tani --}}
+      @if($taniKelompok->count())
+      <div class="info-card reveal">
+        <div class="info-card-head"><div class="info-card-title">Kelompok Tani</div></div>
+        <div class="stat-table-wrap">
+          <table class="stat-table">
+            <thead><tr><th style="width:40px">NO</th><th>INDIKATOR</th><th class="num">JUMLAH</th><th class="num">SATUAN</th></tr></thead>
+            <tbody>
+              @foreach($taniKelompok as $s)
+              <tr><td>{{ $loop->iteration }}</td><td>{{ $s->label }}</td><td class="num">{{ number_format($s->nilai,0,',','.') }}</td><td class="pct">{{ $s->satuan }}</td></tr>
+              @endforeach
+            </tbody>
+          </table>
+        </div>
+      </div>
+      @endif
+
+      {{-- Grafik Ternak Besar --}}
+      @if($taniTernak->count())
+      @php $totTernak = $taniTernak->sum('nilai'); @endphp
+      <div class="info-card reveal">
+        <div class="info-card-head">
+          <div class="info-card-title">Populasi Ternak Besar</div>
+          <div class="chart-toggle">
+            <button class="active" onclick="showChart('tani_ternak','pie',this)">Pie</button>
+            <button onclick="showChart('tani_ternak','bar',this)">Bar</button>
+          </div>
+        </div>
+        <div class="chart-wrap" style="position:relative;height:280px"><canvas id="tani_ternak-canvas"></canvas></div>
+        <div class="stat-table-wrap" style="border-top:1px solid var(--line)">
+          <table class="stat-table">
+            <thead><tr><th style="width:40px">NO</th><th>JENIS TERNAK</th><th class="num">POPULASI (Ekor)</th><th class="num">%</th></tr></thead>
+            <tbody>
+              @foreach($taniTernak as $s)
+              <tr><td>{{ $loop->iteration }}</td><td>{{ $s->label }}</td><td class="num">{{ number_format($s->nilai,0,',','.') }}</td><td class="pct">{{ $totTernak>0?number_format($s->nilai/$totTernak*100,2,',','.'):'0,00' }}%</td></tr>
+              @endforeach
+            </tbody>
+            <tfoot><tr><td colspan="2">TOTAL</td><td class="num">{{ number_format($totTernak,0,',','.') }}</td><td class="pct">100,00%</td></tr></tfoot>
+          </table>
+        </div>
+      </div>
+      <script>window['_tani_ternakData']={labels:@json($taniTernak->pluck('label')->values()),values:@json($taniTernak->pluck('nilai')->map(fn($v)=>(float)$v)->values())};</script>
+      @endif
+
+      {{-- Grafik Unggas --}}
+      @if($taniUnggas->count())
+      @php $totUnggas = $taniUnggas->sum('nilai'); @endphp
+      <div class="info-card reveal">
+        <div class="info-card-head">
+          <div class="info-card-title">Populasi Unggas</div>
+          <div class="chart-toggle">
+            <button class="active" onclick="showChart('tani_unggas','pie',this)">Pie</button>
+            <button onclick="showChart('tani_unggas','bar',this)">Bar</button>
+          </div>
+        </div>
+        <div class="chart-wrap" style="position:relative;height:280px"><canvas id="tani_unggas-canvas"></canvas></div>
+        <div class="stat-table-wrap" style="border-top:1px solid var(--line)">
+          <table class="stat-table">
+            <thead><tr><th style="width:40px">NO</th><th>JENIS UNGGAS</th><th class="num">POPULASI (Ekor)</th><th class="num">%</th></tr></thead>
+            <tbody>
+              @foreach($taniUnggas as $s)
+              <tr><td>{{ $loop->iteration }}</td><td>{{ $s->label }}</td><td class="num">{{ number_format($s->nilai,0,',','.') }}</td><td class="pct">{{ $totUnggas>0?number_format($s->nilai/$totUnggas*100,2,',','.'):'0,00' }}%</td></tr>
+              @endforeach
+            </tbody>
+            <tfoot><tr><td colspan="2">TOTAL</td><td class="num">{{ number_format($totUnggas,0,',','.') }}</td><td class="pct">100,00%</td></tr></tfoot>
+          </table>
+        </div>
+      </div>
+      <script>window['_tani_unggasData']={labels:@json($taniUnggas->pluck('label')->values()),values:@json($taniUnggas->pluck('nilai')->map(fn($v)=>(float)$v)->values())};</script>
+      @endif
+    </div>
+    @endif
+
+    {{-- ===== EKONOMI (H) ===== --}}
+    @php $eko = $statistik->where('kategori','ekonomi')->sortBy('urutan'); @endphp
+    @if($eko->count())
+    <div data-panel="ekonomi" hidden>
+      <div class="info-title-row">
+        <span class="info-category-label">Statistik Desa</span>
+        <h2 class="info-h2">Data Ekonomi</h2>
+      </div>
+
+      @php
+        $ekoIndBesar  = $eko->where('kelompok','industri_besar');
+        $ekoIndKecil  = $eko->where('kelompok','industri_kecil');
+        $ekoKeuangan  = $eko->where('kelompok','keuangan');
+        $ekoPerdagangan = $eko->where('kelompok','perdagangan');
+        $ekoPajak     = $eko->where('kelompok','pajak_listrik');
+      @endphp
+
+      @foreach([
+        ['eko_ind_besar', 'Industri Menengah/Besar per Jenis', $ekoIndBesar],
+        ['eko_ind_kecil', 'Industri Kecil &amp; Kerajinan Rumah Tangga', $ekoIndKecil],
+        ['eko_keuangan',  'Lembaga Keuangan', $ekoKeuangan],
+        ['eko_dagang',    'Sarana Perdagangan', $ekoPerdagangan],
+      ] as [$pfx, $judul, $rows])
+      @if($rows->count())
+      @php $totEko = $rows->sum('nilai'); @endphp
+      <div class="info-card reveal">
+        <div class="info-card-head">
+          <div class="info-card-title">{!! $judul !!}</div>
+          <div class="chart-toggle">
+            <button class="active" onclick="showChart('{{ $pfx }}','pie',this)">Pie</button>
+            <button onclick="showChart('{{ $pfx }}','bar',this)">Bar</button>
+          </div>
+        </div>
+        <div class="chart-wrap" style="position:relative;height:280px"><canvas id="{{ $pfx }}-canvas"></canvas></div>
+        <div class="stat-table-wrap" style="border-top:1px solid var(--line)">
+          <table class="stat-table">
+            <thead><tr><th style="width:40px">NO</th><th>JENIS</th><th class="num">JUMLAH (Unit)</th><th class="num">%</th></tr></thead>
+            <tbody>
+              @foreach($rows as $s)
+              <tr><td>{{ $loop->iteration }}</td><td>{{ $s->label }}</td><td class="num">{{ number_format($s->nilai,0,',','.') }}</td><td class="pct">{{ $totEko>0?number_format($s->nilai/$totEko*100,2,',','.'):'0,00' }}%</td></tr>
+              @endforeach
+            </tbody>
+            <tfoot><tr><td colspan="2">TOTAL</td><td class="num">{{ number_format($totEko,0,',','.') }}</td><td class="pct">100,00%</td></tr></tfoot>
+          </table>
+        </div>
+      </div>
+      <script>window['_{{ $pfx }}Data']={labels:@json($rows->pluck('label')->values()),values:@json($rows->pluck('nilai')->map(fn($v)=>(float)$v)->values())};</script>
+      @endif
+      @endforeach
+
+      {{-- Tabel Penerimaan PBB & Listrik --}}
+      @if($ekoPajak->count())
+      <div class="info-card reveal">
+        <div class="info-card-head"><div class="info-card-title">Penerimaan PBB &amp; Listrik</div></div>
+        <div class="stat-table-wrap">
+          <table class="stat-table">
+            <thead><tr><th style="width:40px">NO</th><th>INDIKATOR</th><th class="num">NILAI</th><th class="num">SATUAN</th></tr></thead>
+            <tbody>
+              @foreach($ekoPajak as $s)
+              <tr><td>{{ $loop->iteration }}</td><td>{{ $s->label }}</td>
+                <td class="num">{{ $s->satuan === 'Rp' ? 'Rp '.number_format($s->nilai,0,',','.') : number_format($s->nilai,0,',','.') }}</td>
+                <td class="pct">{{ $s->satuan !== 'Rp' ? $s->satuan : '' }}</td>
+              </tr>
+              @endforeach
+            </tbody>
+          </table>
+        </div>
+      </div>
+      @endif
     </div>
     @endif
 
@@ -316,6 +630,9 @@ function showChart(prefix, type, btn) {
 
 const _panelPrefix = {
   kependudukan: ['jk', 'ru', 'ku', 'pend', 'pek', 'agm'],
+  kesehatan:    ['kes_tenaga'],
+  pertanian:    ['tani_ternak', 'tani_unggas'],
+  ekonomi:      ['eko_ind_besar', 'eko_ind_kecil', 'eko_keuangan', 'eko_dagang'],
 };
 
 document.addEventListener('DOMContentLoaded', () => {

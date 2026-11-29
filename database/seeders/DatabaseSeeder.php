@@ -131,6 +131,7 @@ class DatabaseSeeder extends Seeder
             ['kategori' => 'pekerjaan',    'kelompok' => 'pekerjaan','label' => 'Lainnya',           'kolom' => 'jumlah', 'nilai' => 460,  'satuan' => 'jiwa',  'tahun' => 2026, 'urutan' => 5, 'created_at' => now(), 'updated_at' => now()],
         ]);
         $this->call(StatistikPendudukSeeder::class);
+        $this->call(StatistikFGHSeeder::class);
 
         $apbdes = Apbdes::create(['tahun' => 2026, 'keterangan' => 'APBDes Desa Marga Mulya Tahun Anggaran 2026']);
 
