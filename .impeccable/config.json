@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "fraunces",
+        "createdAt": "2026-11-27T06:21:17.236Z",
+        "reason": "project spec (file.md) explicitly requires Fraunces as the serif display font"
+      }
+    ]
+  }
+}
