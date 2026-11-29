@@ -3,13 +3,16 @@
 
 @section('content')
 
-<x-page-hero title="Kabar &amp; Agenda" sub="Jadwal kegiatan, berita terkini, dan transparansi dana Desa {{ $desa->nama_desa ?? '' }}" icon="news" />
+<x-page-hero title="Kabar & Agenda" sub="Jadwal kegiatan, berita terkini, dan transparansi dana Desa {{ $desa->nama_desa ?? '' }}" icon="news" />
 
 {{-- STICKY SUBNAV --}}
 <div style="background:#fff;border-bottom:2px solid var(--line);position:sticky;top:var(--hdr);z-index:50">
   <div class="container">
     <nav style="display:flex;gap:0;overflow-x:auto;white-space:nowrap">
       <a href="#agenda"       style="padding:.85rem 1.5rem;font-size:.88rem;font-weight:600;color:var(--g7);text-decoration:none;border-bottom:2px solid var(--g7);margin-bottom:-2px">Agenda</a>
+      @if($organisasi->count() || $rutin->count())
+      <a href="#organisasi"   style="padding:.85rem 1.5rem;font-size:.88rem;font-weight:600;color:var(--mut);text-decoration:none;border-bottom:2px solid transparent;margin-bottom:-2px">Organisasi &amp; Kegiatan Rutin</a>
+      @endif
       <a href="#berita"       style="padding:.85rem 1.5rem;font-size:.88rem;font-weight:600;color:var(--mut);text-decoration:none;border-bottom:2px solid transparent;margin-bottom:-2px">Berita Desa</a>
       <a href="#transparansi" style="padding:.85rem 1.5rem;font-size:.88rem;font-weight:600;color:var(--mut);text-decoration:none;border-bottom:2px solid transparent;margin-bottom:-2px">Transparansi Dana</a>
     </nav>
@@ -61,6 +64,90 @@
     @endforelse
   </div>
 </section>
+
+{{-- ===================== ORGANISASI & KEGIATAN RUTIN ===================== --}}
+@if($organisasi->count() || $rutin->count())
+@php
+  $jenisOrg = [
+    'pemerintahan'   => ['Pemerintahan',   'landmark'],
+    'kemasyarakatan' => ['Kemasyarakatan', 'users'],
+    'perempuan'      => ['Perempuan',      'heart'],
+    'pemuda'         => ['Kepemudaan',     'zap'],
+    'keagamaan'      => ['Keagamaan',      'book'],
+    'ekonomi'        => ['Ekonomi',        'briefcase'],
+    'keamanan'       => ['Keamanan',       'shield'],
+  ];
+@endphp
+<section id="organisasi" class="section" style="background:#f3f8f5;scroll-margin-top:110px">
+  <style>
+  .org-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem}
+  .org-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.15rem 1.2rem;display:flex;flex-direction:column;gap:.45rem;transition:transform .25s,box-shadow .25s}
+  .org-card:hover{transform:translateY(-3px);box-shadow:var(--sh)}
+  .org-top{display:flex;gap:.75rem;align-items:center}
+  .org-ic{width:42px;height:42px;border-radius:12px;background:var(--g1);color:var(--g7);display:grid;place-items:center;flex:none}
+  .org-ic .ic{width:20px;height:20px}
+  .org-nama{font-size:.96rem;font-weight:700;color:var(--g9);line-height:1.3;margin:0;overflow-wrap:anywhere}
+  .org-jenis{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--gold2)}
+  .org-desc{font-size:.82rem;color:var(--mut);line-height:1.55;margin:0}
+  .org-meta{display:flex;flex-wrap:wrap;gap:.35rem .9rem;font-size:.78rem;color:var(--g8);margin-top:auto;padding-top:.5rem;border-top:1px dashed var(--line)}
+  .org-meta b{font-weight:600;color:var(--g7)}
+  .rutin-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:.85rem}
+  .rutin-item{background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:12px;padding:.95rem 1.1rem}
+  .rutin-pola{display:inline-block;font-size:.72rem;font-weight:700;color:var(--g7);background:var(--g1);border-radius:6px;padding:.2rem .55rem;margin-bottom:.4rem}
+  .rutin-judul{font-size:.95rem;font-weight:700;color:var(--g9);margin:0 0 .3rem}
+  .rutin-info{display:flex;flex-wrap:wrap;gap:.3rem .9rem;font-size:.78rem;color:var(--mut)}
+  .rutin-info .ic{width:12px;height:12px;vertical-align:-.1em;margin-right:.2rem}
+  </style>
+  <div class="container">
+    <div style="margin-bottom:1.75rem">
+      <span style="color:var(--g7);font-size:.8rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em">Kelembagaan Desa</span>
+      <h2 style="margin:4px 0 0">Organisasi &amp; Kegiatan Rutin</h2>
+    </div>
+
+    @if($organisasi->count())
+    <h3 style="font-size:1.05rem;color:var(--g8);margin:0 0 1rem">Organisasi Kemasyarakatan</h3>
+    <div class="org-grid" style="margin-bottom:2.5rem">
+      @foreach($organisasi as $o)
+      @php [$jenisLabel, $ikon] = $jenisOrg[$o->jenis] ?? [ucfirst($o->jenis), 'users']; @endphp
+      <article class="org-card reveal">
+        <div class="org-top">
+          <span class="org-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">{!! config('icons.' . $ikon, '') !!}</svg></span>
+          <div style="min-width:0">
+            <span class="org-jenis">{{ $jenisLabel }}</span>
+            <h4 class="org-nama">{{ $o->nama }}@if($o->singkatan && $o->singkatan !== $o->nama) <span style="font-weight:500;color:var(--mut)">({{ $o->singkatan }})</span>@endif</h4>
+          </div>
+        </div>
+        @if($o->deskripsi)<p class="org-desc">{{ $o->deskripsi }}</p>@endif
+        <div class="org-meta">
+          @if($o->ketua)<span>Ketua: <b>{{ $o->ketua }}</b></span>@endif
+          @if($o->jumlah_anggota)<span>Anggota: <b>{{ number_format($o->jumlah_anggota, 0, ',', '.') }}</b></span>@endif
+          @if($o->kegiatan_rutin)<span style="flex-basis:100%">🗓 {{ $o->kegiatan_rutin }}</span>@endif
+        </div>
+      </article>
+      @endforeach
+    </div>
+    @endif
+
+    @if($rutin->count())
+    <h3 style="font-size:1.05rem;color:var(--g8);margin:0 0 1rem">Kegiatan Rutin</h3>
+    <div class="rutin-list">
+      @foreach($rutin as $r)
+      <div class="rutin-item reveal">
+        @if($r->pola_rutin)<span class="rutin-pola">{{ $r->pola_rutin }}</span>@endif
+        <h4 class="rutin-judul">{{ $r->judul }}</h4>
+        <div class="rutin-info">
+          @if($r->waktu)<span><svg class="ic" viewBox="0 0 24 24">{!! config('icons.clock','') !!}</svg>{{ \Illuminate\Support\Str::of($r->waktu)->limit(5, '') }} WIB</span>@endif
+          @if($r->lokasi)<span><svg class="ic" viewBox="0 0 24 24">{!! config('icons.pin','') !!}</svg>{{ $r->lokasi }}</span>@endif
+          @if($r->penyelenggara)<span><svg class="ic" viewBox="0 0 24 24">{!! config('icons.users','') !!}</svg>{{ $r->penyelenggara }}</span>@endif
+        </div>
+        @if($r->deskripsi)<p style="font-size:.82rem;color:var(--mut);margin:.45rem 0 0">{{ $r->deskripsi }}</p>@endif
+      </div>
+      @endforeach
+    </div>
+    @endif
+  </div>
+</section>
+@endif
 
 {{-- ===================== BERITA TERBARU ===================== --}}
 <section id="berita" class="section" style="background:#fff">

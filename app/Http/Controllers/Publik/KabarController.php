@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Publik;
 
 use App\Http\Controllers\Controller;
 use App\Models\Agenda;
+use App\Models\Organisasi;
 use App\Models\Apbdes;
 use App\Models\Berita;
 use App\Models\Dokumen;
@@ -15,7 +16,9 @@ class KabarController extends Controller
     {
         return view('kabar', [
             'berita'  => Berita::terbit()->with('thumbnail')->latest('published_at')->get(),
-            'agenda'  => Agenda::orderBy('tanggal_mulai')->get(),
+            'agenda'  => Agenda::where('is_rutin', false)->orderBy('tanggal_mulai')->get(),
+            'rutin'   => Agenda::where('is_rutin', true)->orderBy('id')->get(),
+            'organisasi' => Organisasi::orderBy('urutan')->orderBy('nama')->get(),
             'apbdes'  => Apbdes::with('rincian')->latest('tahun')->get(),
             'proyek'  => Proyek::with(['progres', 'media'])->orderBy('status')->latest()->get(),
             'dokumen' => Dokumen::where('is_publik', true)->latest()->get(),

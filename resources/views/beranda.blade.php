@@ -5,9 +5,15 @@
 
 {{-- HERO --}}
 <section class="hero">
-  <div class="hero-bg" aria-hidden="true">
-    @forelse($banner as $i => $b)
-      <div class="slide {{ $i === 0 ? 'active' : '' }}" style="background-image:url('{{ Storage::url($b->path_gambar) }}')"></div>
+  @php
+    $heroFoto = img_folder('hero');
+    $heroSlides = count($heroFoto)
+        ? $heroFoto
+        : $banner->map(fn ($b) => Storage::url($b->path_gambar))->all();
+  @endphp
+  <div class="hero-bg" aria-hidden="true" data-interval="3000">
+    @forelse($heroSlides as $i => $src)
+      <div class="slide {{ $i === 0 ? 'active' : '' }}" style="background-image:url('{{ $src }}')"></div>
     @empty
       <div class="slide active" style="background:var(--g9)"></div>
     @endforelse
@@ -95,11 +101,12 @@
       <div style="text-align:center">
         @php
           // Foto dari Pengaturan Desa; kalau kosong pakai foto Kepala Desa di menu Aparat Desa
-          $fotoKades = $desa->foto_kades ?: $kades?->foto;
+          $fotoAdmin = $desa->foto_kades ?: $kades?->foto;
+          $fotoKades = img_first('kades') ?? ($fotoAdmin ? Storage::url($fotoAdmin) : null);
           $namaKades = $desa->nama_kades ?: ($kades?->nama ?? '-');
         @endphp
         @if($fotoKades)
-        <img src="{{ Storage::url($fotoKades) }}" alt="Foto {{ $namaKades }}"
+        <img src="{{ $fotoKades }}" alt="Foto {{ $namaKades }}"
           style="display:block;margin:auto;width:100%;max-width:260px;aspect-ratio:3/4;object-fit:cover;border-radius:20px;border:4px solid var(--g1);box-shadow:var(--sh)">
         @else
         <div style="width:100%;max-width:260px;aspect-ratio:3/4;border-radius:20px;background:var(--g1);display:grid;place-items:center;margin:auto">
@@ -132,14 +139,7 @@
     <div class="grid-3" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
       @foreach($potensi as $p)
       <a href="{{ route('potensi.show', $p->slug) }}" class="card reveal" style="text-decoration:none">
-        @if($p->thumbnail)
-        <img class="card-img" src="{{ Storage::url($p->thumbnail->path) }}" alt="{{ $p->nama }}" loading="lazy"
-          style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover">
-        @else
-        <div class="card-img" style="aspect-ratio:4/3;background:var(--g1);display:grid;place-items:center">
-          <svg class="ic" viewBox="0 0 24 24" style="width:40px;height:40px;color:var(--g5)" aria-hidden="true">{!! config('icons.mountain','') !!}</svg>
-        </div>
-        @endif
+        <x-thumb folder="potensi" :slug="$p->slug" :db="$p->thumbnail ? Storage::url($p->thumbnail->path) : null" icon="mountain" :alt="$p->nama" />
         <div class="card-body">
           <div class="card-meta" style="text-transform:uppercase;letter-spacing:.06em;color:var(--gold)">{{ $p->tipe }}</div>
           <div class="card-title">{{ $p->nama }}</div>
@@ -253,14 +253,7 @@
       <div class="car" style="display:flex;gap:1rem;overflow-x:hidden;scroll-snap-type:x mandatory">
         @foreach($produkUmkm as $pk)
         <div class="card" style="min-width:220px;flex-shrink:0;scroll-snap-align:start">
-          @if($pk->foto)
-          <img class="card-img" src="{{ Storage::url($pk->foto->path) }}" alt="{{ $pk->nama }}" loading="lazy"
-            style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover">
-          @else
-          <div class="card-img" style="aspect-ratio:4/3;background:var(--g1);display:grid;place-items:center">
-            <svg class="ic" viewBox="0 0 24 24" style="width:36px;height:36px;color:var(--g5)" aria-hidden="true">{!! config('icons.bag','') !!}</svg>
-          </div>
-          @endif
+          <x-thumb folder="umkm" :slug="$pk->slug" :db="$pk->foto ? Storage::url($pk->foto->path) : null" icon="bag" :alt="$pk->nama" />
           <div class="card-body">
             <div class="card-meta">{{ $pk->umkm->nama_usaha ?? '' }}</div>
             <div class="card-title">{{ $pk->nama }}</div>

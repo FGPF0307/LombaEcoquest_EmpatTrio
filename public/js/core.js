@@ -126,12 +126,19 @@ function initHeroSlideshow() {
   $$('.hero-bg').forEach(bg => {
     const slides = $$('.slide', bg);
     if (slides.length < 2) return;
-    let cur = 0;
-    setInterval(() => {
+    const gap = Math.max(1500, +(bg.dataset.interval || 3000));
+    slides.forEach(sl => { const m = /url\(['"]?(.*?)['"]?\)/.exec(sl.style.backgroundImage); if (m) new Image().src = m[1]; });
+    let cur = 0, timer;
+    const next = () => {
+      slides.forEach(sl => sl.classList.remove('prev'));
       slides[cur].classList.remove('active');
+      slides[cur].classList.add('prev');
       cur = (cur + 1) % slides.length;
       slides[cur].classList.add('active');
-    }, 5500);
+    };
+    const start = () => { clearInterval(timer); timer = setInterval(next, gap); };
+    document.addEventListener('visibilitychange', () => document.hidden ? clearInterval(timer) : start());
+    start();
   });
 }
 
@@ -146,8 +153,16 @@ function initHeader() {
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
   const toggle = f => { const o = f ?? !nav.classList.contains('open'); nav.classList.toggle('open', o); ovl.classList.toggle('show', o); burger.setAttribute('aria-expanded', o); document.body.style.overflow = o ? 'hidden' : ''; };
   burger.onclick = () => toggle(); ovl.onclick = () => toggle(false);
-  $$('.dd>button').forEach(b => b.onclick = () => { const d = b.parentElement; d.classList.toggle('open'); b.setAttribute('aria-expanded', d.classList.contains('open')); });
-  document.addEventListener('click', e => { if (!e.target.closest('.dd')) $$('.dd.open').forEach(d => d.classList.remove('open')); });
+  const desktop = () => matchMedia('(min-width:1121px)').matches;
+  const closeDd = except => $$('.dd.open').forEach(d => { if (d !== except) { d.classList.remove('open'); $('button', d).setAttribute('aria-expanded', 'false'); } });
+  $$('.dd').forEach(d => {
+    const b = $('button', d);
+    b.onclick = () => { const o = !d.classList.contains('open'); closeDd(d); d.classList.toggle('open', o); b.setAttribute('aria-expanded', o); };
+    d.addEventListener('mouseenter', () => { if (desktop()) closeDd(d); });
+    d.addEventListener('mouseleave', () => { if (desktop()) { d.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); b.blur(); } });
+  });
+  document.addEventListener('click', e => { if (!e.target.closest('.dd')) closeDd(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDd(); });
   $$('.nav a').forEach(a => a.addEventListener('click', () => toggle(false)));
   $('.totop').onclick = () => scrollTo({ top: 0 });
 }

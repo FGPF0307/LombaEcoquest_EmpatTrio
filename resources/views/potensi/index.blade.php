@@ -3,7 +3,7 @@
 
 @section('content')
 
-<x-page-hero title="Wisata &amp; Budaya" sub="Potensi wisata, budaya, dan alam Desa {{ $desa->nama_desa ?? '' }}" icon="landmark" />
+<x-page-hero title="Wisata & Budaya" sub="Potensi wisata, budaya, dan alam Desa {{ $desa->nama_desa ?? '' }}" icon="landmark" />
 
 {{-- FILTER TIPE --}}
 <section style="background:var(--cream);padding:1.25rem 0;border-bottom:1px solid var(--line)">
@@ -31,13 +31,7 @@
     <div class="grid-3">
       @forelse($potensi as $p)
       <a href="{{ route('potensi.show', $p->slug) }}" class="card reveal" style="text-decoration:none;color:inherit">
-        @if($p->thumbnail)
-          <img class="card-img" src="{{ Storage::url($p->thumbnail->path) }}" alt="{{ $p->nama }}" loading="lazy">
-        @else
-          <div class="card-img" style="background:var(--g1);display:grid;place-items:center">
-            <svg class="ic" viewBox="0 0 24 24" style="width:40px;height:40px;color:var(--g5)">{!! config('icons.landmark','') !!}</svg>
-          </div>
-        @endif
+        <x-thumb folder="potensi" :slug="$p->slug" :db="$p->thumbnail ? Storage::url($p->thumbnail->path) : null" icon="landmark" :alt="$p->nama" />
         <div class="card-body">
           <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.4rem">
             @if($p->tipe)

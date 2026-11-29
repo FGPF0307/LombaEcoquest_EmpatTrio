@@ -17,7 +17,8 @@
 
         <div class="nav-label">Informasi</div>
         <a href="{{ route('admin.berita.index') }}" class="{{ request()->routeIs('admin.berita.*') ? 'active' : '' }}">Berita & Pengumuman</a>
-        <a href="{{ route('admin.agenda.index') }}" class="{{ request()->routeIs('admin.agenda.*') ? 'active' : '' }}">Agenda</a>
+        <a href="{{ route('admin.agenda.index') }}" class="{{ request()->routeIs('admin.agenda.*') ? 'active' : '' }}">Agenda & Kegiatan Rutin</a>
+        <a href="{{ route('admin.organisasi.index') }}" class="{{ request()->routeIs('admin.organisasi.*') ? 'active' : '' }}">Organisasi Desa</a>
         <a href="{{ route('admin.dokumen.index') }}" class="{{ request()->routeIs('admin.dokumen.*') ? 'active' : '' }}">Dokumen</a>
         <a href="{{ route('admin.statistik.index') }}" class="{{ request()->routeIs('admin.statistik.*') ? 'active' : '' }}">Statistik Data Desa</a>
         <a href="{{ route('admin.fasilitas.index') }}" class="{{ request()->routeIs('admin.fasilitas.*') ? 'active' : '' }}">Fasilitas</a>

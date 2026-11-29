@@ -4,11 +4,13 @@
 <section class="section">
     <div class="container">
         <div class="section-title"><h2>Galeri Desa</h2></div>
+
+        <x-galeri-kolase />
+
         @if($galeri->count())
+        <h3 class="galeri-sub">Dokumentasi Kegiatan</h3>
         <x-galeri-grid :items="$galeri" />
         <div style="margin-top:1.5rem">{{ $galeri->links() }}</div>
-        @else
-        <p style="text-align:center;color:var(--gray)">Belum ada foto galeri.</p>
         @endif
     </div>
 </section>
