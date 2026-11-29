@@ -76,6 +76,25 @@ class StatistikABDEISeeder extends Seeder
                 'Klenteng'        => [0,   'unit'],
             ]],
 
+            // Nama Tempat Ibadah (label=nama, satuan=jenis, nilai=1 placeholder)
+            ['agama', 'nama_ibadah', '', null, [
+                'Masjid Al-Ikhlas'          => [1, 'Masjid'],
+                'Masjid Nurul Huda'         => [1, 'Masjid'],
+                'Masjid Baiturrohman'       => [1, 'Masjid'],
+                'Masjid Al-Hidayah'         => [1, 'Masjid'],
+                'Mushola Al-Barokah'        => [1, 'Mushola'],
+                'Mushola Ar-Rohman'         => [1, 'Mushola'],
+                'Mushola Nurul Iman'        => [1, 'Mushola'],
+                'Mushola Al-Falah'          => [1, 'Mushola'],
+                'Mushola Darul Hikmah'      => [1, 'Mushola'],
+                'Mushola Al-Munawaroh'      => [1, 'Mushola'],
+                'Mushola At-Taqwa'          => [1, 'Mushola'],
+                'Mushola Miftahul Jannah'   => [1, 'Mushola'],
+                'Gereja GPIB Bethania'      => [1, 'Gereja Protestan'],
+                'Gereja GKI Marga Mulya'    => [1, 'Gereja Protestan'],
+                'Gereja Katolik St. Maria'  => [1, 'Gereja Katolik'],
+            ]],
+
             // ── E. PENDIDIKAN ─────────────────────────────────────────────────
 
             // Sekolah Negeri per Jenjang

@@ -29,7 +29,8 @@ class StatistikController extends Controller
         // B. Pemerintahan
         'pemerintahan|keamanan'      => ['judul' => 'Keamanan & Linmas',            'ket' => 'Jumlah polisi, Linmas, dan pos kamling.',              'kolom' => '',       'grafik' => false],
         // D. Agama
-        'agama|fasilitas_ibadah'     => ['judul' => 'Fasilitas Ibadah',             'ket' => 'Jumlah tempat ibadah di desa.',                        'kolom' => '',       'grafik' => false],
+        'agama|fasilitas_ibadah'     => ['judul' => 'Fasilitas Ibadah (Jumlah per Jenis)', 'ket' => 'Jumlah unit tempat ibadah per jenis.',           'kolom' => '',       'grafik' => false],
+        'agama|nama_ibadah'          => ['judul' => 'Daftar Nama Tempat Ibadah',    'ket' => 'Nama masing-masing tempat ibadah. Label = nama, Satuan = jenis (Masjid/Mushola/dll).',  'kolom' => '',       'grafik' => false],
         // E. Pendidikan
         'pendidikan|sekolah_negeri'  => ['judul' => 'Sekolah Negeri per Jenjang',   'ket' => 'Jumlah sekolah, guru, murid, dan kelas (negeri).',     'kolom' => '',       'grafik' => false],
         'pendidikan|sekolah_swasta'  => ['judul' => 'Sekolah Swasta per Jenjang',   'ket' => 'Jumlah sekolah, guru, murid, dan kelas (swasta).',     'kolom' => '',       'grafik' => false],

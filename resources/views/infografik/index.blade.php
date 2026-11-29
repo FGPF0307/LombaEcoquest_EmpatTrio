@@ -100,7 +100,7 @@
           'ku'   => ['judul' => 'Kategori Umur',              'kolom' => 'KATEGORI UMUR', 'data' => $kep->where('kelompok', 'kategori_umur')],
           'pend' => ['judul' => 'Tingkat Pendidikan',         'kolom' => 'PENDIDIKAN',    'data' => $statistik->where('kategori', 'pendidikan')->sortBy('urutan')],
           'pek'  => ['judul' => 'Mata Pencaharian',           'kolom' => 'PEKERJAAN',     'data' => $statistik->where('kategori', 'pekerjaan')->sortBy('urutan')],
-          'agm'  => ['judul' => 'Agama',                      'kolom' => 'AGAMA',         'data' => $statistik->where('kategori', 'agama')->sortBy('urutan')],
+          'agm'  => ['judul' => 'Agama',                      'kolom' => 'AGAMA',         'data' => $statistik->where('kategori', 'agama')->where('kelompok', 'agama')->sortBy('urutan')],
         ];
       @endphp
 
@@ -572,28 +572,48 @@
 
     {{-- ===== AGAMA ===== --}}
     @php
-      $agm      = $statistik->where('kategori','agama')->sortBy('urutan');
-      $agmIbadah= $agm->where('kelompok','fasilitas_ibadah');
+      $agmAll    = $statistik->where('kategori','agama')->sortBy('urutan');
+      $agmIbadah = $agmAll->where('kelompok','fasilitas_ibadah');
+      $agmNama   = $agmAll->where('kelompok','nama_ibadah');
     @endphp
-    @if($agm->count())
+    @if($agmAll->count())
     <div data-panel="agama" hidden>
       <div class="info-title-row">
         <span class="info-category-label">Statistik Desa</span>
-        <h2 class="info-h2">Data Agama &amp; Fasilitas Ibadah</h2>
+        <h2 class="info-h2">Fasilitas Ibadah</h2>
       </div>
 
+      {{-- Tabel jumlah per jenis tempat ibadah --}}
       @if($agmIbadah->count())
       <div class="info-card reveal">
-        <div class="info-card-head"><div class="info-card-title">Fasilitas Ibadah</div></div>
+        <div class="info-card-head"><div class="info-card-title">Jumlah Tempat Ibadah per Jenis</div></div>
         <div class="stat-table-wrap">
           <table class="stat-table">
-            <thead><tr><th style="width:40px">NO</th><th>JENIS TEMPAT IBADAH</th><th class="num">JUMLAH</th><th class="num">SATUAN</th></tr></thead>
+            <thead><tr><th style="width:40px">NO</th><th>JENIS TEMPAT IBADAH</th><th class="num">JUMLAH (UNIT)</th></tr></thead>
             <tbody>
               @foreach($agmIbadah as $s)
-              <tr><td>{{ $loop->iteration }}</td><td>{{ $s->label }}</td><td class="num">{{ number_format($s->nilai,0,',','.') }}</td><td class="pct">{{ $s->satuan }}</td></tr>
+              <tr><td>{{ $loop->iteration }}</td><td>{{ $s->label }}</td><td class="num">{{ number_format($s->nilai,0,',','.') }}</td></tr>
               @endforeach
             </tbody>
-            <tfoot><tr><td colspan="2">TOTAL</td><td class="num">{{ number_format($agmIbadah->sum('nilai'),0,',','.') }}</td><td class="pct">unit</td></tr></tfoot>
+            <tfoot><tr><td colspan="2">TOTAL</td><td class="num">{{ number_format($agmIbadah->sum('nilai'),0,',','.') }} unit</td></tr></tfoot>
+          </table>
+        </div>
+      </div>
+      @endif
+
+      {{-- Daftar nama tempat ibadah --}}
+      @if($agmNama->count())
+      @php $namaByJenis = $agmNama->groupBy('satuan'); @endphp
+      <div class="info-card reveal">
+        <div class="info-card-head"><div class="info-card-title">Daftar Nama Tempat Ibadah</div></div>
+        <div class="stat-table-wrap">
+          <table class="stat-table">
+            <thead><tr><th style="width:40px">NO</th><th>NAMA TEMPAT IBADAH</th><th>JENIS</th></tr></thead>
+            <tbody>
+              @foreach($agmNama as $s)
+              <tr><td>{{ $loop->iteration }}</td><td>{{ $s->label }}</td><td>{{ $s->satuan }}</td></tr>
+              @endforeach
+            </tbody>
           </table>
         </div>
       </div>
