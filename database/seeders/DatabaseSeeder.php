@@ -36,19 +36,19 @@ class DatabaseSeeder extends Seeder
 
         PengaturanDesa::create([
             'nama_desa'         => 'Marga Mulya',
-            'kecamatan'         => 'Toho',
-            'kabupaten'         => 'Mempawah',
-            'provinsi'          => 'Kalimantan Barat',
+            'kecamatan'         => 'Mauk',
+            'kabupaten'         => 'Kabupaten Tangerang',
+            'provinsi'          => 'Banten',
             'telepon'           => '(0561) 123-456',
             'email'             => 'info@margamulya.desa.id',
             'tagline'           => 'Maju Bersama Marga Mulya',
             'visi'              => 'Terwujudnya Desa Marga Mulya yang mandiri, sejahtera, dan berbudaya melalui tata kelola pemerintahan yang baik.',
             'misi'              => "1. Meningkatkan kualitas pelayanan publik yang transparan dan akuntabel\n2. Mengembangkan potensi ekonomi lokal berbasis sumber daya desa\n3. Memperkuat gotong royong dan kebersamaan masyarakat\n4. Menjaga kelestarian lingkungan dan budaya lokal",
-            'sejarah'           => 'Desa Marga Mulya berdiri sejak tahun 1952 ketika para perintis dari berbagai daerah membuka lahan di wilayah Kecamatan Toho. Nama "Marga Mulya" berarti jalan menuju kemuliaan, mencerminkan harapan para pendiri agar desa ini terus berkembang dan memberikan kehidupan yang layak bagi seluruh warganya. Seiring waktu, desa ini berkembang menjadi salah satu desa yang dikenal dengan hasil pertanian dan kekayaan budayanya di Kabupaten Mempawah.',
+            'sejarah'           => 'Desa Marga Mulya berdiri sejak tahun 1952 ketika para perintis dari berbagai daerah membuka lahan di wilayah Kecamatan Mauk. Nama "Marga Mulya" berarti jalan menuju kemuliaan, mencerminkan harapan para pendiri agar desa ini terus berkembang dan memberikan kehidupan yang layak bagi seluruh warganya. Seiring waktu, desa ini berkembang menjadi salah satu desa yang dikenal dengan hasil pertanian dan kekayaan budayanya di Kabupaten Tangerang.',
             'luas_wilayah'      => 184.5,
             'nama_kades'        => 'Paulus Suhaimi',
             'sambutan_kades'    => 'Assalamualaikum warahmatullahi wabarakatuh, salam sejahtera bagi kita semua. Puji syukur ke hadirat Tuhan Yang Maha Esa atas segala rahmat dan karunia-Nya kepada kita. Selamat datang di website resmi Desa Marga Mulya. Melalui website ini, kami berupaya memberikan informasi yang transparan dan akuntabel kepada seluruh warga dan masyarakat luas tentang perkembangan pembangunan, pelayanan, serta potensi desa kita tercinta. Kami mengundang seluruh warga untuk bersama-sama membangun Desa Marga Mulya yang lebih maju, mandiri, dan sejahtera. Aspirasi dan partisipasi aktif Anda sangat kami harapkan.',
-            'deskripsi_singkat' => 'Desa Marga Mulya adalah desa yang subur di Kecamatan Toho, Kabupaten Mempawah, Kalimantan Barat, dikenal dengan hasil pertanian dan kekayaan budaya lokal.',
+            'deskripsi_singkat' => 'Desa Marga Mulya adalah desa yang subur di Kecamatan Mauk, Kabupaten Tangerang, Banten, dikenal dengan hasil pertanian dan kekayaan budaya lokal.',
         ]);
 
         Banner::insert([
