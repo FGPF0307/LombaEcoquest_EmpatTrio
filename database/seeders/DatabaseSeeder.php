@@ -36,19 +36,19 @@ class DatabaseSeeder extends Seeder
 
         PengaturanDesa::create([
             'nama_desa'         => 'Marga Mulya',
-            'kecamatan'         => 'Toho',
-            'kabupaten'         => 'Mempawah',
-            'provinsi'          => 'Kalimantan Barat',
-            'telepon'           => '(0561) 123-456',
+            'kecamatan'         => 'Mauk',
+            'kabupaten'         => 'Kabupaten Tangerang',
+            'provinsi'          => 'Banten',
+            'telepon'           => '(021) 123-456',
             'email'             => 'info@margamulya.desa.id',
             'tagline'           => 'Maju Bersama Marga Mulya',
             'visi'              => 'Terwujudnya Desa Marga Mulya yang mandiri, sejahtera, dan berbudaya melalui tata kelola pemerintahan yang baik.',
             'misi'              => "1. Meningkatkan kualitas pelayanan publik yang transparan dan akuntabel\n2. Mengembangkan potensi ekonomi lokal berbasis sumber daya desa\n3. Memperkuat gotong royong dan kebersamaan masyarakat\n4. Menjaga kelestarian lingkungan dan budaya lokal",
-            'sejarah'           => 'Desa Marga Mulya berdiri sejak tahun 1952 ketika para perintis dari berbagai daerah membuka lahan di wilayah Kecamatan Toho. Nama "Marga Mulya" berarti jalan menuju kemuliaan, mencerminkan harapan para pendiri agar desa ini terus berkembang dan memberikan kehidupan yang layak bagi seluruh warganya. Seiring waktu, desa ini berkembang menjadi salah satu desa yang dikenal dengan hasil pertanian dan kekayaan budayanya di Kabupaten Mempawah.',
+            'sejarah'           => 'Desa Marga Mulya berdiri sejak tahun 1952 ketika para perintis dari berbagai daerah membuka lahan di wilayah Kecamatan Mauk. Nama "Marga Mulya" berarti jalan menuju kemuliaan, mencerminkan harapan para pendiri agar desa ini terus berkembang dan memberikan kehidupan yang layak bagi seluruh warganya. Seiring waktu, desa ini berkembang menjadi salah satu desa yang dikenal dengan hasil pertanian dan kekayaan budayanya di Kabupaten Tangerang.',
             'luas_wilayah'      => 184.5,
             'nama_kades'        => 'Paulus Suhaimi',
             'sambutan_kades'    => 'Assalamualaikum warahmatullahi wabarakatuh, salam sejahtera bagi kita semua. Puji syukur ke hadirat Tuhan Yang Maha Esa atas segala rahmat dan karunia-Nya kepada kita. Selamat datang di website resmi Desa Marga Mulya. Melalui website ini, kami berupaya memberikan informasi yang transparan dan akuntabel kepada seluruh warga dan masyarakat luas tentang perkembangan pembangunan, pelayanan, serta potensi desa kita tercinta. Kami mengundang seluruh warga untuk bersama-sama membangun Desa Marga Mulya yang lebih maju, mandiri, dan sejahtera. Aspirasi dan partisipasi aktif Anda sangat kami harapkan.',
-            'deskripsi_singkat' => 'Desa Marga Mulya adalah desa yang subur di Kecamatan Toho, Kabupaten Mempawah, Kalimantan Barat, dikenal dengan hasil pertanian dan kekayaan budaya lokal.',
+            'deskripsi_singkat' => 'Desa Marga Mulya adalah desa yang subur di Kecamatan Mauk, Kabupaten Tangerang, Banten, dikenal dengan hasil pertanian dan kekayaan budaya lokal.',
         ]);
 
         Banner::insert([
@@ -79,8 +79,8 @@ class DatabaseSeeder extends Seeder
         Fasilitas::insert([
             ['nama' => 'SD Negeri Marga Mulya 01',   'kategori' => 'pendidikan', 'jenis' => 'SD Negeri',    'jumlah' => 1, 'created_at' => now(), 'updated_at' => now()],
             ['nama' => 'SD Negeri Marga Mulya 02',   'kategori' => 'pendidikan', 'jenis' => 'SD Negeri',    'jumlah' => 1, 'created_at' => now(), 'updated_at' => now()],
-            ['nama' => 'SMP Negeri 1 Toho',          'kategori' => 'pendidikan', 'jenis' => 'SMP Negeri',   'jumlah' => 1, 'created_at' => now(), 'updated_at' => now()],
-            ['nama' => 'Puskesmas Pembantu Toho',    'kategori' => 'kesehatan',  'jenis' => 'Puskesmas',    'jumlah' => 1, 'created_at' => now(), 'updated_at' => now()],
+            ['nama' => 'SMP Negeri 1 Mauk',          'kategori' => 'pendidikan', 'jenis' => 'SMP Negeri',   'jumlah' => 1, 'created_at' => now(), 'updated_at' => now()],
+            ['nama' => 'Puskesmas Pembantu Mauk',    'kategori' => 'kesehatan',  'jenis' => 'Puskesmas',    'jumlah' => 1, 'created_at' => now(), 'updated_at' => now()],
             ['nama' => 'Posyandu Melati',             'kategori' => 'kesehatan',  'jenis' => 'Posyandu',     'jumlah' => 1, 'created_at' => now(), 'updated_at' => now()],
             ['nama' => 'Masjid Al-Ikhlas',            'kategori' => 'ibadah',     'jenis' => 'Masjid',       'jumlah' => 1, 'created_at' => now(), 'updated_at' => now()],
             ['nama' => 'Gereja Kristen Protestan',    'kategori' => 'ibadah',     'jenis' => 'Gereja',       'jumlah' => 1, 'created_at' => now(), 'updated_at' => now()],
@@ -131,6 +131,8 @@ class DatabaseSeeder extends Seeder
             ['kategori' => 'pekerjaan',    'kelompok' => 'pekerjaan','label' => 'Lainnya',           'kolom' => 'jumlah', 'nilai' => 460,  'satuan' => 'jiwa',  'tahun' => 2026, 'urutan' => 5, 'created_at' => now(), 'updated_at' => now()],
         ]);
         $this->call(StatistikPendudukSeeder::class);
+        $this->call(StatistikLengkapSeeder::class);
+        $this->call(OrganisasiSeeder::class);
 
         $apbdes = Apbdes::create(['tahun' => 2026, 'keterangan' => 'APBDes Desa Marga Mulya Tahun Anggaran 2026']);
 
@@ -155,15 +157,15 @@ class DatabaseSeeder extends Seeder
             ['nama_usaha' => 'Keripik Singkong Bu Sari',  'slug' => 'keripik-singkong-bu-sari',  'pemilik' => 'Sari Dewi',     'kategori' => 'makanan',   'no_wa' => '081234567890', 'deskripsi' => 'Keripik singkong renyah aneka rasa khas Marga Mulya.', 'created_at' => now(), 'updated_at' => now()],
             ['nama_usaha' => 'Anyaman Rotan Pak Hendra',  'slug' => 'anyaman-rotan-pak-hendra',  'pemilik' => 'Hendra Budi',   'kategori' => 'kerajinan', 'no_wa' => '082345678901', 'deskripsi' => 'Anyaman rotan berkualitas untuk perabot dan dekorasi.',   'created_at' => now(), 'updated_at' => now()],
             ['nama_usaha' => 'Gula Aren Alami Bu Rina',   'slug' => 'gula-aren-alami-bu-rina',   'pemilik' => 'Rina Susanti',  'kategori' => 'makanan',   'no_wa' => '083456789012', 'deskripsi' => 'Gula aren organik murni dari pohon aren lokal desa.',      'created_at' => now(), 'updated_at' => now()],
-            ['nama_usaha' => 'Batik Dayak Marga Mulya',   'slug' => 'batik-dayak-marga-mulya',   'pemilik' => 'Yunita Sari',   'kategori' => 'kerajinan', 'no_wa' => '084567890123', 'deskripsi' => 'Batik motif Dayak Kalimantan khas Marga Mulya.',           'created_at' => now(), 'updated_at' => now()],
-            ['nama_usaha' => 'Warung Makan Pak Yanto',    'slug' => 'warung-makan-pak-yanto',    'pemilik' => 'Yanto Prabowo', 'kategori' => 'kuliner',   'no_wa' => '085678901234', 'deskripsi' => 'Masakan khas Kalimantan dengan bahan-bahan segar lokal.',   'created_at' => now(), 'updated_at' => now()],
+            ['nama_usaha' => 'Batik Banten Marga Mulya',   'slug' => 'batik-banten-marga-mulya',   'pemilik' => 'Yunita Sari',   'kategori' => 'kerajinan', 'no_wa' => '084567890123', 'deskripsi' => 'Batik motif khas Banten karya warga Marga Mulya.',           'created_at' => now(), 'updated_at' => now()],
+            ['nama_usaha' => 'Warung Makan Pak Yanto',    'slug' => 'warung-makan-pak-yanto',    'pemilik' => 'Yanto Prabowo', 'kategori' => 'kuliner',   'no_wa' => '085678901234', 'deskripsi' => 'Masakan khas Tangerang dengan bahan-bahan segar lokal.',   'created_at' => now(), 'updated_at' => now()],
         ]);
 
         Potensi::insert([
-            ['tipe' => 'wisata', 'nama' => 'Air Terjun Riam Mekar',       'slug' => 'air-terjun-riam-mekar',       'is_featured' => true,  'ringkasan' => 'Air terjun alami bertingkat di hutan desa.',           'deskripsi' => 'Air terjun alami bertingkat dua di kawasan hutan desa, dikelilingi vegetasi hijau dan udara segar khas Kalimantan Barat.',   'created_at' => now(), 'updated_at' => now()],
+            ['tipe' => 'wisata', 'nama' => 'Curug Mekar',                'slug' => 'curug-mekar',                 'is_featured' => true,  'ringkasan' => 'Air terjun alami bertingkat di hutan desa.',           'deskripsi' => 'Air terjun alami bertingkat dua di kawasan hutan desa, dikelilingi vegetasi hijau dan udara yang sejuk.',   'created_at' => now(), 'updated_at' => now()],
             ['tipe' => 'wisata', 'nama' => 'Agrowisata Padi Organik',     'slug' => 'agrowisata-padi-organik',     'is_featured' => true,  'ringkasan' => 'Hamparan sawah organik 80 Ha yang memukau.',            'deskripsi' => 'Lahan sawah organik seluas 80 hektare dengan pemandangan hijau membentang. Wisatawan dapat belajar bertani cara tradisional.',  'created_at' => now(), 'updated_at' => now()],
             ['tipe' => 'wisata', 'nama' => 'Kebun Aren Tradisional',      'slug' => 'kebun-aren-tradisional',      'is_featured' => true,  'ringkasan' => 'Kebun aren penghasil gula aren organik terbaik.',       'deskripsi' => 'Kebun pohon aren yang dikelola secara turun-temurun sebagai sumber gula aren organik unggulan Marga Mulya.',                   'created_at' => now(), 'updated_at' => now()],
-            ['tipe' => 'budaya', 'nama' => 'Tarian Tradisional Dayak',    'slug' => 'tarian-tradisional-dayak',    'is_featured' => true,  'ringkasan' => 'Warisan tari adat Dayak yang masih dilestarikan.',     'deskripsi' => 'Tarian adat Dayak yang dipertunjukkan pada upacara adat, festival budaya, dan penyambutan tamu penting di desa.',                'created_at' => now(), 'updated_at' => now()],
+            ['tipe' => 'budaya', 'nama' => 'Tarian Tradisional Tangerang','slug' => 'tarian-tradisional-tangerang','is_featured' => true,  'ringkasan' => 'Warisan tari adat Tangerang yang masih dilestarikan.',     'deskripsi' => 'Tarian adat Tangerang yang dipertunjukkan pada upacara adat, festival budaya, dan penyambutan tamu penting di desa.',                'created_at' => now(), 'updated_at' => now()],
             ['tipe' => 'budaya', 'nama' => 'Festival Sedekah Bumi',       'slug' => 'festival-sedekah-bumi',       'is_featured' => false, 'ringkasan' => 'Festival tahunan rasa syukur hasil bumi desa.',         'deskripsi' => 'Festival tahunan sebagai wujud rasa syukur atas hasil bumi, menampilkan pawai, pentas seni, dan bazar UMKM lokal.',              'created_at' => now(), 'updated_at' => now()],
             ['tipe' => 'budaya', 'nama' => 'Kerajinan Anyaman Rotan',     'slug' => 'kerajinan-anyaman-rotan',     'is_featured' => false, 'ringkasan' => 'Anyaman rotan berkualitas karya pengrajin desa.',       'deskripsi' => 'Kerajinan anyaman rotan yang diwariskan turun-temurun, menghasilkan produk perabot dan dekorasi rumah berkualitas tinggi.',      'created_at' => now(), 'updated_at' => now()],
         ]);
@@ -192,9 +194,9 @@ class DatabaseSeeder extends Seeder
         RtRw::insert($rtrwData);
 
         KontakPenting::insert([
-            ['nama' => 'Kantor Desa Marga Mulya', 'kategori' => 'kantor',    'nomor' => '(0561) 123-456', 'urutan' => 1, 'created_at' => now(), 'updated_at' => now()],
-            ['nama' => 'Puskesmas Pembantu Toho', 'kategori' => 'kesehatan', 'nomor' => '(0561) 234-567', 'urutan' => 2, 'created_at' => now(), 'updated_at' => now()],
-            ['nama' => 'Polsek Toho',              'kategori' => 'keamanan',  'nomor' => '110',             'urutan' => 3, 'created_at' => now(), 'updated_at' => now()],
+            ['nama' => 'Kantor Desa Marga Mulya', 'kategori' => 'kantor',    'nomor' => '(021) 123-456', 'urutan' => 1, 'created_at' => now(), 'updated_at' => now()],
+            ['nama' => 'Puskesmas Pembantu Mauk', 'kategori' => 'kesehatan', 'nomor' => '(021) 234-567', 'urutan' => 2, 'created_at' => now(), 'updated_at' => now()],
+            ['nama' => 'Polsek Mauk',              'kategori' => 'keamanan',  'nomor' => '110',             'urutan' => 3, 'created_at' => now(), 'updated_at' => now()],
             ['nama' => 'Pemadam Kebakaran',         'kategori' => 'darurat',   'nomor' => '113',             'urutan' => 4, 'created_at' => now(), 'updated_at' => now()],
         ]);
     }

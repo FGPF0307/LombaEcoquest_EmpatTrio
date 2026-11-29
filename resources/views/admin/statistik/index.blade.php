@@ -23,6 +23,15 @@
 .st-bar span{font-size:.85rem;color:#6b7c74}
 .st-bar span b{color:#b45309}
 @media (max-width:700px){.st-table .c-sat,.st-table .c-thn{width:80px}.st-table .c-nilai{width:110px}}
+.st-jump{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.25rem}
+.st-jump a{padding:.4rem .9rem;border-radius:999px;background:#fff;border:1px solid var(--g2);color:var(--g8);font-size:.82rem;font-weight:600;text-decoration:none}
+.st-jump a:hover{background:var(--g1)}
+.st-tab{font-size:1.25rem;color:var(--g8);margin:2rem 0 1rem;padding-left:.7rem;border-left:4px solid var(--gold);scroll-margin-top:80px}
+.st-grp{scroll-margin-top:80px}
+.st-table .c-kol{width:170px}
+.st-kol{display:inline-block;font-size:.78rem;font-weight:600;color:var(--g7);background:var(--g1);border-radius:6px;padding:.2rem .5rem}
+.st-lbl{font-weight:600;color:var(--g8);font-size:.88rem;white-space:nowrap}
+.st-table tr.st-baru td{border-top:2px solid var(--g2)}
 </style>
 @endpush
 
@@ -51,24 +60,49 @@
 <form method="POST" action="{{ route('admin.statistik.simpan-semua') }}" id="form-statistik">
     @csrf @method('PUT')
 
-    @foreach($grup as $g)
-    <div class="admin-card st-grp" id="grup-{{ Str::slug(str_replace('|', '-', $g['key'])) }}">
+    @php
+      $ketTipe = ['ringkasan' => 'Kotak ringkasan (tidak masuk grafik)', 'grafik' => 'Grafik + tabel', 'tabel' => 'Tabel saja (tanpa grafik & persen)', 'matriks' => 'Tabel banyak kolom + grafik'];
+      $grupPerTab = $grup->groupBy(fn ($g) => $g['tab'] ?? '');
+    @endphp
+
+    {{-- Lompat cepat ke tab --}}
+    <div class="st-jump">
+        @foreach($tab as $tKey => $t)
+            @if($grupPerTab->has($tKey))<a href="#tab-{{ $tKey ?: 'lainnya' }}">{{ $t['judul'] }}</a>@endif
+        @endforeach
+    </div>
+
+    @foreach($tab as $tKey => $t)
+    @continue(! $grupPerTab->has($tKey))
+    <h2 class="st-tab" id="tab-{{ $tKey ?: 'lainnya' }}">{{ $tKey ? 'Tab ' . $t['judul'] : 'Lainnya (belum terdaftar di config)' }}</h2>
+
+    @foreach($grupPerTab[$tKey] as $g)
+    @php
+      $matriks = $g['tipe'] === 'matriks';
+      $grafik  = $g['tipe'] === 'grafik';
+      // Grup lampiran (mis. Fasilitas Ibadah) ditampilkan di dalam kartu grup induknya
+      $induk   = $grup->first(fn ($x) => ($x['lampiran'] ?? null) === $g['key']);
+    @endphp
+    <div class="admin-card st-grp" id="grup-{{ $g['id'] }}">
         <div class="st-head">
             <div>
                 <h2>{{ $g['judul'] }}</h2>
-                @if($g['ket'])<p>{{ $g['ket'] }}</p>@endif
+                <p>
+                    {{ $ketTipe[$g['tipe']] ?? '' }}@if($induk) · tampil di dalam kartu {{ $induk['judul'] }}@endif
+                    @if(!empty($g['ket'])) — {{ $g['ket'] }}@endif
+                </p>
             </div>
-            @isset(\App\Http\Controllers\Admin\StatistikController::GRUP[$g['key']])
+            @if(empty($g['tidak_terdaftar']))
             <a href="{{ route('admin.statistik.create', ['grup' => $g['key']]) }}" class="btn btn-sm btn-outline">+ Tambah Baris</a>
-            @endisset
+            @endif
         </div>
 
         <div class="table-wrap">
-        {{-- data-cek: total wajib = Total Penduduk (pekerjaan tidak, karena anak/pelajar tidak bekerja) --}}
-        <table class="st-table" data-grafik="{{ $g['grafik'] ? 1 : 0 }}" data-cek="{{ $g['grafik'] && $g['key'] !== 'pekerjaan|pekerjaan' ? 1 : 0 }}">
+        <table class="st-table" data-grafik="{{ $grafik ? 1 : 0 }}" data-cek="{{ !empty($g['cek_total']) ? 1 : 0 }}">
             <thead>
                 <tr>
                     <th>Label</th>
+                    @if($matriks)<th class="c-kol">Kolom</th>@endif
                     <th class="c-nilai">Nilai</th>
                     <th class="c-sat">Satuan</th>
                     <th class="c-thn">Tahun</th>
@@ -78,18 +112,29 @@
             <tbody>
             @forelse($g['data'] as $s)
             @php $n = $s->nilai == floor($s->nilai) ? (int) $s->nilai : (float) $s->nilai; @endphp
-            <tr class="{{ $s->label === 'Belum Mengisi' ? 'belum' : '' }}">
-                <td><input type="text" name="data[{{ $s->id }}][label]" value="{{ old("data.{$s->id}.label", $s->label) }}" maxlength="150" required></td>
+            <tr class="{{ $s->label === 'Belum Mengisi' ? 'belum' : '' }} {{ $matriks && !$loop->first && $g['data'][$loop->index - 1]->label !== $s->label ? 'st-baru' : '' }}">
+                <td>
+                    @if($matriks)
+                        {{-- label baris matriks dipakai bersama semua kolomnya, jadi tidak diedit per sel --}}
+                        <input type="hidden" name="data[{{ $s->id }}][label]" value="{{ $s->label }}">
+                        @if($loop->first || $g['data'][$loop->index - 1]->label !== $s->label)<span class="st-lbl">{{ $s->label }}</span>@endif
+                    @else
+                        <input type="text" name="data[{{ $s->id }}][label]" value="{{ old("data.{$s->id}.label", $s->label) }}" maxlength="150" required>
+                    @endif
+                </td>
+                @if($matriks)<td class="c-kol"><span class="st-kol">{{ $g['kolom'][$s->kolom] ?? $s->kolom }}</span></td>@endif
                 <td class="c-nilai"><input type="number" class="num nilai" name="data[{{ $s->id }}][nilai]" value="{{ old("data.{$s->id}.nilai", $n) }}" min="0" step="any" required></td>
                 <td class="c-sat"><input type="text" name="data[{{ $s->id }}][satuan]" value="{{ old("data.{$s->id}.satuan", $s->satuan) }}" maxlength="50"></td>
                 <td class="c-thn"><input type="number" name="data[{{ $s->id }}][tahun]" value="{{ old("data.{$s->id}.tahun", $s->tahun) }}" min="1900" max="2100" required></td>
-                <td class="c-aksi"><button type="submit" form="hapus-{{ $s->id }}" class="btn btn-sm btn-danger">Hapus</button></td>
+                <td class="c-aksi">
+                    @unless($matriks)<button type="submit" form="hapus-{{ $s->id }}" class="btn btn-sm btn-danger">Hapus</button>@endunless
+                </td>
             </tr>
             @empty
-            <tr><td colspan="5" style="text-align:center;color:#6b7c74">Belum ada data.</td></tr>
+            <tr><td colspan="{{ $matriks ? 6 : 5 }}" style="text-align:center;color:#6b7c74">Belum ada data.</td></tr>
             @endforelse
             </tbody>
-            @if($g['grafik'] && $g['data']->count())
+            @if($grafik && $g['data']->count())
             <tfoot>
                 <tr class="st-total">
                     <td>Total</td>
@@ -101,6 +146,7 @@
         </table>
         </div>
     </div>
+    @endforeach
     @endforeach
 
     <div class="st-bar">
@@ -114,7 +160,7 @@
 <script>
 (() => {
   // Total Penduduk dibaca langsung dari isiannya (ikut berubah kalau diedit)
-  const inpTotal = [...document.querySelectorAll('#grup-kependudukan-umum input[name$="[label]"]')]
+  const inpTotal = [...document.querySelectorAll('#grup-kependudukan_umum input[name$="[label]"]')]
     .find(i => i.value.trim() === 'Total Penduduk')?.closest('tr').querySelector('input.nilai');
   const getTotal = () => inpTotal ? (parseFloat(inpTotal.value) || 0) : {{ (float) $totalPenduduk }};
   const form = document.getElementById('form-statistik');
@@ -145,7 +191,7 @@
       info.innerHTML = n ? '<b>' + n + ' isian diubah</b> — belum disimpan.' : 'Ubah angka langsung di tabel, lalu klik <b>Simpan Semua</b>.';
       if (inp.classList.contains('nilai')) hitung(inp.closest('table'));
       // Total Penduduk berubah → cek ulang semua tabel
-      if (inp.closest('#grup-kependudukan-umum')) {
+      if (inp.closest('#grup-kependudukan_umum')) {
         document.querySelectorAll('table[data-grafik="1"]').forEach(hitung);
       }
     });

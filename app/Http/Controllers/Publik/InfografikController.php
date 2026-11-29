@@ -6,13 +6,19 @@ use App\Http\Controllers\Controller;
 use App\Models\Apbdes;
 use App\Models\Proyek;
 use App\Models\Statistik;
+use App\Support\StatistikGrup;
 
 class InfografikController extends Controller
 {
     public function index()
     {
-        $statistik = Statistik::orderBy('kategori')->orderBy('urutan')->get();
-        return view('infografik.index', compact('statistik'));
+        $grup = StatistikGrup::susun(Statistik::all());
+
+        // Tab hanya muncul kalau ada datanya
+        $tab = collect(StatistikGrup::tab())
+            ->filter(fn ($t, $k) => $grup->where('tab', $k)->contains(fn ($g) => $g['data']->isNotEmpty()));
+
+        return view('infografik.index', compact('grup', 'tab'));
     }
 
     public function apbdes()

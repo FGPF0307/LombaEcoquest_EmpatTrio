@@ -32,3 +32,45 @@ if (!function_exists('tgl_id')) {
         return $d->format('j') . ' ' . $b[(int) $d->format('n')] . ' ' . $d->format('Y');
     }
 }
+
+if (!function_exists('img_folder')) {
+    function img_folder(string $folder): array
+    {
+        $folder = preg_replace('/[^A-Za-z0-9_\-\/]/', '', $folder);
+        $dir    = public_path('images/' . $folder);
+        if (!is_dir($dir)) return [];
+
+        $files = [];
+        foreach (scandir($dir) ?: [] as $f) {
+            if ($f[0] === '.') continue;
+            if (!preg_match('/\.(jpe?g|png|webp|gif|avif|svg)$/i', $f)) continue;
+            if (is_file($dir . '/' . $f)) $files[] = $f;
+        }
+        natcasesort($files);
+
+        return array_map(
+            fn ($f) => asset('images/' . $folder . '/' . rawurlencode($f)) . '?v=' . filemtime($dir . '/' . $f),
+            array_values($files)
+        );
+    }
+}
+if (!function_exists('img_file')) {
+    function img_file(string $folder, ?string $nama): ?string
+    {
+        $norm = fn (string $t) => trim(preg_replace('/[^a-z0-9]+/', '-', strtolower(preg_replace('/\s*\(\d+\)\s*$/', '', $t))), '-');
+        $target = $norm((string) $nama);
+        if ($target === '') return null;
+
+        foreach (img_folder($folder) as $url) {
+            $base = rawurldecode(pathinfo(parse_url($url, PHP_URL_PATH), PATHINFO_FILENAME));
+            if ($norm($base) === $target) return $url;
+        }
+        return null;
+    }
+}
+if (!function_exists('img_first')) {
+    function img_first(string $folder): ?string
+    {
+        return img_folder($folder)[0] ?? null;
+    }
+}

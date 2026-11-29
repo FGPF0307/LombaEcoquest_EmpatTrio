@@ -6,32 +6,34 @@
 .info-card{background:#fff;border-radius:16px;border:1px solid var(--line);box-shadow:var(--sh);overflow:hidden;margin-bottom:2rem}
 .info-card-head{padding:1rem 1.5rem;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
 .info-card-title{display:flex;align-items:center;gap:.5rem;font-size:.95rem;font-weight:600;color:var(--g9)}
+.info-card-ket{font-size:.78rem;color:var(--mut);margin:.2rem 0 0 1.6rem}
 .chart-toggle{display:flex;gap:.4rem}
-.chart-toggle button{padding:.35rem .85rem;border-radius:8px;border:1px solid var(--line);background:#fff;font-size:.8rem;font-weight:500;cursor:pointer;color:var(--g6);transition:.18s}
+.chart-toggle button{padding:.35rem .85rem;border-radius:8px;border:1px solid var(--line);background:#fff;font-size:.8rem;font-weight:500;cursor:pointer;color:var(--g8);transition:.18s}
 .chart-toggle button.active{background:var(--g7);color:#fff;border-color:var(--g7)}
-.chart-wrap{padding:1.25rem 1.5rem;min-height:260px;display:flex;align-items:center;justify-content:center}
-.pie-wrap{display:flex;align-items:center;gap:2rem;flex-wrap:wrap;width:100%}
-.pie-legend{flex:1;min-width:160px}
-.legend-item{display:flex;align-items:center;gap:.5rem;font-size:.82rem;padding:.2rem 0;color:var(--g8)}
-.legend-dot{width:11px;height:11px;border-radius:3px;flex:none}
-.bar-chart-wrap{width:100%;display:flex;flex-direction:column;gap:.6rem}
-.bc-row{display:grid;grid-template-columns:140px 1fr 70px;align-items:center;gap:.75rem;font-size:.83rem}
-.bc-label{color:var(--g8);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bc-bar-bg{height:20px;background:var(--g1);border-radius:6px;overflow:hidden}
-.bc-bar-fill{height:100%;background:var(--g7);border-radius:6px;transition:width .5s ease}
-.bc-val{text-align:right;font-weight:600;color:var(--g7);font-size:.82rem}
+.chart-wrap{padding:1.25rem 1.5rem;min-height:240px;display:flex;align-items:center;justify-content:center}
+.chart-cap{font-size:.78rem;color:var(--mut);margin:1rem 1.5rem -.5rem}
 
 /* Tabel data */
 .stat-table-wrap{overflow-x:auto}
-.stat-table{width:100%;border-collapse:collapse;font-size:.85rem;border:1px solid var(--g3)}
+.stat-table{width:100%;border-collapse:collapse;font-size:.85rem;border:1px solid #cfe3d8;min-width:0}
+.stat-table.lebar{min-width:560px} /* tabel banyak kolom: boleh digeser ke samping di HP */
 .stat-table th{background:var(--g7);color:#fff;padding:.7rem 1rem;font-weight:700;text-align:left;white-space:nowrap;border:1px solid rgba(255,255,255,.2)}
 .stat-table th.num{text-align:right}
-.stat-table td{padding:.65rem 1rem;border:1px solid var(--g2);color:var(--g8)}
-.stat-table td.num{text-align:right;font-weight:600;color:var(--g7)}
-.stat-table td.pct{text-align:right;color:var(--mut);font-size:.8rem}
-.stat-table tbody tr:hover{background:var(--g0)}
-.stat-table tfoot tr td{background:var(--g1);font-weight:700;color:var(--g9);border-top:2px solid var(--g4);border:1px solid var(--g3)}
+.stat-table td{padding:.65rem 1rem;border:1px solid #e3efe8;color:var(--g8)}
+.stat-table td.num{text-align:right;font-weight:600;color:var(--g7);white-space:nowrap}
+.stat-table td.pct{text-align:right;color:var(--mut);font-size:.8rem;white-space:nowrap}
+.stat-table tbody tr:hover{background:#f6faf7}
+.stat-table tfoot tr td{background:var(--g1);font-weight:700;color:var(--g9);border:1px solid #cfe3d8}
+@media (max-width:600px){
+  .stat-table th{white-space:normal;padding:.6rem .65rem;font-size:.75rem}
+  .stat-table td{padding:.55rem .65rem}
+  .chart-wrap{padding:1rem .75rem}
+  .info-card-head{padding:.9rem 1rem}
+}
+.lampiran{border-top:1px solid var(--line);padding-top:.25rem}
+.lampiran-title{font-size:.88rem;font-weight:700;color:var(--g9);padding:.85rem 1.5rem .6rem}
 .info-title-row{margin-bottom:2rem}
+.info-sub{font-size:1.05rem;color:var(--g8);margin:2.5rem 0 1rem;padding-left:.75rem;border-left:4px solid var(--gold)}
 .kep-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin-bottom:2rem}
 .kep-summary-item{background:#fff;border:1px solid var(--line);border-left:4px solid var(--g7);border-radius:14px;padding:1rem 1.25rem;box-shadow:var(--sh)}
 .kep-summary-label{font-size:.78rem;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
@@ -39,175 +41,66 @@
 .kep-summary-val span{font-size:.85rem;font-weight:500;color:var(--mut)}
 .info-category-label{color:var(--g7);font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em}
 .info-h2{margin:4px 0 0;font-size:1.5rem}
+.tabs-bar{scrollbar-width:thin;scrollbar-color:var(--g1) transparent}
+.tabs-bar::-webkit-scrollbar{height:4px}.tabs-bar::-webkit-scrollbar-thumb{background:var(--g1);border-radius:4px}
+.tab-btn{padding:.85rem 1.25rem;border:0;background:none;cursor:pointer;font-size:.88rem;font-weight:500;color:var(--mut);border-bottom:2px solid transparent;transition:.2s;white-space:nowrap;font-family:inherit}
 </style>
 @endpush
 
 @section('content')
 
-<x-page-hero title="Infografis Desa" sub="Data statistik kependudukan, wilayah, dan sosial {{ $desa->nama_desa ?? '' }}" icon="chart" />
+<x-page-hero title="Infografis Desa" sub="Data statistik kependudukan, kesehatan, pertanian, ekonomi, dan infrastruktur {{ $desa->nama_desa ?? '' }}" icon="chart" />
 
 {{-- Tab Bar --}}
 <div class="tabs-bar" role="tablist" style="position:sticky;top:72px;background:#fff;z-index:90;border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap">
   <div class="container" style="display:flex;gap:0">
-    @foreach([
-      'kependudukan' => 'Kependudukan',
-      'wilayah'      => 'Wilayah',
-    ] as $key => $label)
-    @if($statistik->where('kategori', $key)->count())
-    <button data-tab="{{ $key }}" role="tab" aria-selected="false"
-      style="padding:.85rem 1.25rem;border:0;background:none;cursor:pointer;font-size:.88rem;font-weight:500;color:var(--mut);border-bottom:2px solid transparent;transition:.2s;white-space:nowrap">
-      {{ $label }}
-    </button>
-    @endif
+    @foreach($tab as $key => $t)
+    <button data-tab="{{ $key }}" role="tab" aria-selected="false" class="tab-btn">{{ $t['judul'] }}</button>
     @endforeach
-    <button data-tab="apbdes" role="tab" aria-selected="false"
-      style="padding:.85rem 1.25rem;border:0;background:none;cursor:pointer;font-size:.88rem;font-weight:500;color:var(--mut);border-bottom:2px solid transparent;transition:.2s">
-      APBDes
-    </button>
-    <button data-tab="proyek" role="tab" aria-selected="false"
-      style="padding:.85rem 1.25rem;border:0;background:none;cursor:pointer;font-size:.88rem;font-weight:500;color:var(--mut);border-bottom:2px solid transparent;transition:.2s">
-      Proyek
-    </button>
+    <button data-tab="apbdes" role="tab" aria-selected="false" class="tab-btn">APBDes</button>
+    <button data-tab="proyek" role="tab" aria-selected="false" class="tab-btn">Proyek</button>
   </div>
 </div>
+
+@php
+  // sub-judul pengelompokan di dalam tab Kependudukan
+  $subJudul = [
+    'pendidikan|pendidikan' => 'Pendidikan',
+    'pekerjaan|pekerjaan'   => 'Pekerjaan & Agama',
+  ];
+  $panelChart = [];   // tab => [id grafik] untuk inisialisasi grafik saat tab dibuka
+@endphp
 
 <div class="section">
   <div class="container">
 
-    {{-- ===== KEPENDUDUKAN ===== --}}
-    @php $kep = $statistik->where('kategori','kependudukan')->sortBy('urutan'); @endphp
-    @if($kep->count())
-    <div data-panel="kependudukan">
+    @foreach($tab as $tabKey => $t)
+    @php $grupTab = $grup->where('tab', $tabKey)->filter(fn ($g) => $g['data']->isNotEmpty() && empty($g['sub'])); @endphp
+    <div data-panel="{{ $tabKey }}" @unless($loop->first) hidden @endunless>
       <div class="info-title-row">
-        <span class="info-category-label">Statistik Desa</span>
-        <h2 class="info-h2">Data Kependudukan</h2>
+        <span class="info-category-label">{{ $t['label'] }}</span>
+        <h2 class="info-h2">{{ $t['h2'] }}</h2>
       </div>
 
-      @php
-        // Ringkasan (bukan bagian dari grafik)
-        $ringkasan = $kep->where('kelompok', 'umum');
+      @foreach($grupTab as $g)
+        @if(isset($subJudul[$g['key']]))<h3 class="info-sub">{{ $subJudul[$g['key']] }}</h3>@endif
 
-        // Grafik per kategori — tiap kategori dijumlahkan terpisah
-        $kelompokGrafik = [
-          'jk'   => ['judul' => 'Perbandingan Jenis Kelamin', 'kolom' => 'JENIS KELAMIN', 'data' => $kep->where('kelompok', 'jenis_kelamin')],
-          'ru'   => ['judul' => 'Rentang Umur',               'kolom' => 'RENTANG UMUR',  'data' => $kep->where('kelompok', 'rentang_umur')],
-          'ku'   => ['judul' => 'Kategori Umur',              'kolom' => 'KATEGORI UMUR', 'data' => $kep->where('kelompok', 'kategori_umur')],
-          'pend' => ['judul' => 'Tingkat Pendidikan',         'kolom' => 'PENDIDIKAN',    'data' => $statistik->where('kategori', 'pendidikan')->sortBy('urutan')],
-          'pek'  => ['judul' => 'Mata Pencaharian',           'kolom' => 'PEKERJAAN',     'data' => $statistik->where('kategori', 'pekerjaan')->sortBy('urutan')],
-          'agm'  => ['judul' => 'Agama',                      'kolom' => 'AGAMA',         'data' => $statistik->where('kategori', 'agama')->sortBy('urutan')],
-        ];
-      @endphp
-
-      {{-- Ringkasan --}}
-      @if($ringkasan->count())
-      <div class="kep-summary reveal">
-        @foreach($ringkasan as $s)
-        <div class="kep-summary-item">
-          <div class="kep-summary-label">{{ $s->label }}</div>
-          <div class="kep-summary-val">{{ number_format($s->nilai, 0, ',', '.') }} <span>{{ $s->satuan }}</span></div>
-        </div>
-        @endforeach
-      </div>
-      @endif
-
-      @foreach($kelompokGrafik as $prefix => $g)
-      @continue($g['data']->isEmpty())
-      @php $tot = $g['data']->sum('nilai'); @endphp
-      <div class="info-card reveal">
-        <div class="info-card-head">
-          <div class="info-card-title">
-            <svg class="ic" viewBox="0 0 24 24" style="width:18px;height:18px">{!! config('icons.chart','') !!}</svg>
-            {{ $g['judul'] }}
+        @if($g['tipe'] === 'ringkasan')
+          <div class="kep-summary reveal">
+            @foreach($g['data'] as $s)
+            <div class="kep-summary-item">
+              <div class="kep-summary-label">{{ $s->label }}</div>
+              <div class="kep-summary-val">{{ number_format($s->nilai, 0, ',', '.') }} <span>{{ $s->satuan }}</span></div>
+            </div>
+            @endforeach
           </div>
-          <div class="chart-toggle">
-            <button class="active" onclick="showChart('{{ $prefix }}','pie',this)">Pie</button>
-            <button onclick="showChart('{{ $prefix }}','bar',this)">Bar</button>
-          </div>
-        </div>
-        <div class="chart-wrap" style="position:relative;height:300px">
-          <canvas id="{{ $prefix }}-canvas"></canvas>
-        </div>
-        <div class="stat-table-wrap" style="border-top:1px solid var(--line)">
-          <table class="stat-table">
-            <thead>
-              <tr>
-                <th style="width:50px">NO</th>
-                <th>{{ $g['kolom'] }}</th>
-                <th class="num">JUMLAH (JIWA)</th>
-                <th class="num">%</th>
-              </tr>
-            </thead>
-            <tbody>
-              @foreach($g['data'] as $s)
-              <tr @if($s->label === 'Belum Mengisi') style="color:var(--mut);font-style:italic" @endif>
-                <td>{{ $loop->iteration }}</td>
-                <td>{{ $s->label }}</td>
-                <td class="num">{{ number_format($s->nilai, 0, ',', '.') }}</td>
-                <td class="pct">{{ $tot > 0 ? number_format($s->nilai / $tot * 100, 2, ',', '.') : '0,00' }}%</td>
-              </tr>
-              @endforeach
-            </tbody>
-            <tfoot>
-              <tr>
-                <td colspan="2">TOTAL</td>
-                <td class="num">{{ number_format($tot, 0, ',', '.') }}</td>
-                <td class="pct">100,00%</td>
-              </tr>
-            </tfoot>
-          </table>
-        </div>
-      </div>
-      <script>
-      window['_{{ $prefix }}Data'] = {
-        labels: @json($g['data']->pluck('label')->values()),
-        values: @json($g['data']->pluck('nilai')->map(fn($v)=>(float)$v)->values()),
-      };
-      </script>
+        @else
+          @include('infografik._grup', ['g' => $g, 'semuaGrup' => $grup])
+          @if(in_array($g['tipe'], ['grafik', 'matriks'])) @php $panelChart[$tabKey][] = $g['id']; @endphp @endif
+        @endif
       @endforeach
     </div>
-    @endif
-
-    {{-- ===== WILAYAH ===== --}}
-    @php $wil = $statistik->where('kategori','wilayah')->sortBy('urutan'); @endphp
-    @if($wil->count())
-    <div data-panel="wilayah" hidden>
-      <div class="info-title-row">
-        <span class="info-category-label">Geografis</span>
-        <h2 class="info-h2">Data Wilayah</h2>
-      </div>
-
-      <div class="info-card reveal">
-        <div class="info-card-head">
-          <div class="info-card-title">
-            <svg class="ic" viewBox="0 0 24 24" style="width:18px;height:18px">{!! config('icons.table','') !!}</svg>
-            Tabel Wilayah
-          </div>
-        </div>
-        <div class="stat-table-wrap">
-          <table class="stat-table">
-            <thead>
-              <tr>
-                <th style="width:50px">NO</th>
-                <th>KELOMPOK</th>
-                <th class="num">NILAI</th>
-                <th class="num">SATUAN</th>
-              </tr>
-            </thead>
-            <tbody>
-              @foreach($wil as $s)
-              <tr>
-                <td>{{ $loop->iteration }}</td>
-                <td>{{ $s->label }}</td>
-                <td class="num">{{ number_format($s->nilai, 2) }}</td>
-                <td class="pct">{{ $s->satuan ?? '-' }}</td>
-              </tr>
-              @endforeach
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-    @endif
+    @endforeach
 
     {{-- APBDes redirect --}}
     <div data-panel="apbdes" hidden style="text-align:center;padding:3rem 0">
@@ -236,34 +129,50 @@ const PALETTE = [
   '#edc948','#b07aa1','#ff9da7','#9c755f','#1b9e77',
   '#d62728','#9467bd','#8c564b','#e377c2','#bcbd22',
 ];
-
 const _charts = {};
+const fmtID = v => Number(v).toLocaleString('id-ID', { maximumFractionDigits: 2 });
+// Data bilangan bulat (jumlah sekolah, unit, orang) → sumbu tanpa angka pecahan seperti 0,5
+const bulat = arr => arr.every(v => Number.isInteger(Number(v)));
 
 function initChart(prefix, type) {
-  type = type || 'pie';
   const data = window['_' + prefix + 'Data'];
-  if (!data || !data.values.length) return;
   const canvas = document.getElementById(prefix + '-canvas');
-  if (!canvas) return;
-
+  if (!data || !canvas) return;
   if (_charts[prefix]) { _charts[prefix].destroy(); delete _charts[prefix]; }
 
+  // Grafik matriks: batang (bertumpuk bila >1 kolom), mis. sekolah negeri/swasta, kondisi jalan
+  if (data.matriks) {
+    _charts[prefix] = new Chart(canvas, {
+      type: 'bar',
+      data: {
+        labels: data.labels,
+        datasets: data.datasets.map((ds, i) => ({ ...ds, backgroundColor: ['#1b6b4a', '#e8a838', '#4e79a7'][i % 3], borderRadius: 4 })),
+      },
+      options: {
+        indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+        plugins: {
+          legend: { display: data.datasets.length > 1, position: 'top', labels: { font: { size: 11 } } },
+          tooltip: { callbacks: { label: ctx => ' ' + ctx.dataset.label + ': ' + fmtID(ctx.raw) } },
+        },
+        scales: {
+          x: { stacked: data.stacked, beginAtZero: true, ticks: { font: { size: 11 }, precision: bulat(data.datasets.flatMap(d => d.data)) ? 0 : undefined } },
+          y: { stacked: data.stacked, ticks: { font: { size: 11 } } },
+        },
+      },
+    });
+    return;
+  }
+
+  if (!data.values.length) return;
+  type = type || data.awal || 'pie';
   const isBar = type === 'bar';
   // "Belum Mengisi" selalu abu-abu supaya beda dari kategori yang terisi
   const bg = data.labels.map((lbl, i) => lbl === 'Belum Mengisi' ? '#b8bec6' : PALETTE[i % PALETTE.length]);
-  const total = data.values.reduce((a, b) => a + b, 0);
+  const satuan = data.satuan ? ' ' + data.satuan : '';
 
   _charts[prefix] = new Chart(canvas, {
     type: isBar ? 'bar' : 'pie',
-    data: {
-      labels: data.labels,
-      datasets: [{
-        data: data.values,
-        backgroundColor: bg,
-        borderColor: '#fff',
-        borderWidth: 2,
-      }]
-    },
+    data: { labels: data.labels, datasets: [{ data: data.values, backgroundColor: bg, borderColor: '#fff', borderWidth: isBar ? 0 : 2, borderRadius: isBar ? 4 : 0 }] },
     options: {
       indexAxis: isBar ? 'y' : 'x',
       responsive: true,
@@ -271,40 +180,32 @@ function initChart(prefix, type) {
       plugins: {
         legend: {
           display: !isBar,
-          position: 'right',
+          // ukur lebar kotak grafik (bukan jendela) supaya di HP legenda pindah ke bawah dan tidak terpotong
+          position: canvas.parentElement.clientWidth < 560 ? 'bottom' : 'right',
           labels: {
-            font: { size: 11 },
-            padding: 12,
+            font: { size: 11 }, padding: 10,
             generateLabels(chart) {
               const ds = chart.data.datasets[0];
               const tot = ds.data.reduce((a, b) => a + b, 0);
               return chart.data.labels.map((lbl, i) => ({
-                text: lbl + ' — ' + (tot > 0 ? (ds.data[i] / tot * 100).toFixed(1) : '0.0') + '%',
-                fillStyle: Array.isArray(ds.backgroundColor) ? ds.backgroundColor[i] : ds.backgroundColor,
-                strokeStyle: '#fff',
-                lineWidth: 0,
-                hidden: false,
-                index: i,
+                text: lbl + ' — ' + (data.tanpaPersen ? fmtID(ds.data[i]) + satuan : (tot > 0 ? (ds.data[i] / tot * 100).toFixed(1) : '0.0') + '%'),
+                fillStyle: ds.backgroundColor[i], strokeStyle: '#fff', lineWidth: 0, hidden: false, index: i,
               }));
-            }
-          }
+            },
+          },
         },
         tooltip: {
           callbacks: {
             label(ctx) {
-              const val = ctx.raw;
               const tot = ctx.dataset.data.reduce((a, b) => a + b, 0);
-              const pct = tot > 0 ? (val / tot * 100).toFixed(2) : '0.00';
-              return ' ' + Number(val).toLocaleString('id') + ' (' + pct + '%)';
-            }
-          }
-        }
+              const pct = !data.tanpaPersen && tot > 0 ? ' (' + (ctx.raw / tot * 100).toFixed(2) + '%)' : '';
+              return ' ' + fmtID(ctx.raw) + satuan + pct;
+            },
+          },
+        },
       },
-      scales: isBar ? {
-        x: { beginAtZero: true, ticks: { font: { size: 11 } } },
-        y: { ticks: { font: { size: 11 } } }
-      } : {}
-    }
+      scales: isBar ? { x: { beginAtZero: true, ticks: { font: { size: 11 }, precision: bulat(data.values) ? 0 : undefined } }, y: { ticks: { font: { size: 11 } } } } : {},
+    },
   });
 }
 
@@ -314,21 +215,18 @@ function showChart(prefix, type, btn) {
   initChart(prefix, type);
 }
 
-const _panelPrefix = {
-  kependudukan: ['jk', 'ru', 'ku', 'pend', 'pek', 'agm'],
-};
+// Grafik baru dibuat saat tab-nya pertama kali dibuka (canvas tersembunyi tidak punya ukuran)
+const _panelPrefix = @json($panelChart);
 
 document.addEventListener('DOMContentLoaded', () => {
   Object.entries(_panelPrefix).forEach(([panelId, prefixes]) => {
     const panel = document.querySelector('[data-panel="' + panelId + '"]');
     if (!panel) return;
-    const initAll = () => prefixes.forEach(p => { if (!_charts[p]) initChart(p, 'pie'); });
+    const initAll = () => prefixes.forEach(p => { if (!_charts[p]) initChart(p); });
     if (!panel.hidden) {
       initAll();
     } else {
-      const obs = new MutationObserver(() => {
-        if (!panel.hidden) { obs.disconnect(); initAll(); }
-      });
+      const obs = new MutationObserver(() => { if (!panel.hidden) { obs.disconnect(); initAll(); } });
       obs.observe(panel, { attributes: true, attributeFilter: ['hidden'] });
     }
   });

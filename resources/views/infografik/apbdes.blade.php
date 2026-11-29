@@ -3,7 +3,7 @@
 
 @section('content')
 
-<x-page-hero title="APBDes" sub="Anggaran Pendapatan &amp; Belanja Desa — transparansi keuangan {{ $desa->nama_desa ?? '' }}" icon="wallet" />
+<x-page-hero title="APBDes" sub="Anggaran Pendapatan & Belanja Desa — transparansi keuangan {{ $desa->nama_desa ?? '' }}" icon="wallet" />
 
 <section class="section">
   <div class="container">

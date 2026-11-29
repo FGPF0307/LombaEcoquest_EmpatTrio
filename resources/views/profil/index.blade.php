@@ -7,7 +7,7 @@
   <div class="container">
     <div class="crumb"><a href="{{ route('beranda') }}">Beranda</a> / <span>Profil Desa</span></div>
     <h1>Profil Desa</h1>
-    <p>{{ $profil->nama_desa ?? 'Desa Marga Mulya' }} · {{ $profil->kecamatan ?? 'Kec. Toho' }}, {{ $profil->kabupaten ?? 'Kab. Mempawah' }}</p>
+    <p>{{ $profil->nama_desa ?? 'Desa Marga Mulya' }} · {{ $profil->kecamatan ?? 'Kec. Mauk' }}, {{ $profil->kabupaten ?? 'Kab. Tangerang' }}</p>
   </div>
   <div class="em" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24">{!! config('icons.landmark','') !!}</svg></div>
 </section>
