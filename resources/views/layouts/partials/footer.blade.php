@@ -4,9 +4,14 @@
 
       <div>
         <a class="brand" href="{{ route('beranda') }}" style="margin-bottom:16px;display:inline-flex">
+          @php $logoDesa = img_first('logo'); @endphp
+          @if($logoDesa)
+          <img class="logo-img" src="{{ $logoDesa }}" alt="Logo {{ $desa->nama_desa ?? 'Desa' }}">
+          @else
           <div class="logo">
             <svg viewBox="0 0 24 24" style="width:22px;height:22px;stroke:#e8a838;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round"><path d="M12 2C8.5 2 5 5.5 5 9.5c0 5.5 7 12.5 7 12.5s7-7 7-12.5C19 5.5 15.5 2 12 2z"/><circle cx="12" cy="9" r="2.5"/></svg>
           </div>
+          @endif
           <div>
             <b>{{ $desa->nama_desa ?? 'Desa' }}</b>
             <small>{{ $desa->kecamatan ?? '' }}</small>

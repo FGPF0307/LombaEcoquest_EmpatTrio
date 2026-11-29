@@ -29,9 +29,10 @@
     </div>
 
     {{-- GAMBAR UTAMA --}}
-    @if($item->media->first())
+    @php $fotoUtama = img_file('potensi', $item->slug) ?? ($item->media->first() ? Storage::url($item->media->first()->path) : null); @endphp
+    @if($fotoUtama)
     <div style="border-radius:20px;overflow:hidden;margin-bottom:2rem;aspect-ratio:16/9;background:var(--g1)">
-      <img src="{{ Storage::url($item->media->first()->path) }}" alt="{{ $item->nama }}"
+      <img src="{{ $fotoUtama }}" alt="{{ $item->nama }}"
         style="width:100%;height:100%;object-fit:cover">
     </div>
     @endif

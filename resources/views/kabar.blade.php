@@ -3,7 +3,7 @@
 
 @section('content')
 
-<x-page-hero title="Kabar &amp; Agenda" sub="Jadwal kegiatan, berita terkini, dan transparansi dana Desa {{ $desa->nama_desa ?? '' }}" icon="news" />
+<x-page-hero title="Kabar & Agenda" sub="Jadwal kegiatan, berita terkini, dan transparansi dana Desa {{ $desa->nama_desa ?? '' }}" icon="news" />
 
 {{-- STICKY SUBNAV --}}
 <div style="background:#fff;border-bottom:2px solid var(--line);position:sticky;top:var(--hdr);z-index:50">
