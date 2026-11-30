@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Publik;
 
 use App\Http\Controllers\Controller;
+use App\Support\Filter;
 use App\Models\Berita;
 
 class BeritaController extends Controller
@@ -10,8 +11,8 @@ class BeritaController extends Controller
     public function index()
     {
         $berita = Berita::terbit()->with('thumbnail')
-            ->when(request('kategori'), fn($q, $k) => $q->where('kategori', $k))
-            ->when(request('q'), fn($q, $s) => $q->where('judul', 'like', "%$s%"))
+            ->when(Filter::teks('kategori', 50), fn($q, $k) => $q->where('kategori', $k))
+            ->when(Filter::teks('q'), fn($q, $s) => $q->where('judul', 'like', Filter::like($s)))
             ->latest('published_at')
             ->paginate(9);
 

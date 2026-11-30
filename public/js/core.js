@@ -151,7 +151,17 @@ function initHeader() {
     $('.totop').classList.toggle('show', y > 500);
   };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
-  const toggle = f => { const o = f ?? !nav.classList.contains('open'); nav.classList.toggle('open', o); ovl.classList.toggle('show', o); burger.setAttribute('aria-expanded', o); document.body.style.overflow = o ? 'hidden' : ''; };
+  const toggle = f => {
+    const o = f ?? !nav.classList.contains('open');
+    nav.classList.toggle('open', o); ovl.classList.toggle('show', o);
+    hdr.classList.toggle('menu-open', o);               // header di atas overlay supaya panel menu bisa diklik
+    if (o) hdr.classList.remove('hide');
+    burger.setAttribute('aria-expanded', o); burger.setAttribute('aria-label', o ? 'Tutup menu' : 'Buka menu');
+    document.body.style.overflow = o ? 'hidden' : '';
+  };
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) toggle(false); });
+  // kembali ke layar lebar saat menu terbuka → tutup supaya halaman tidak terkunci
+  matchMedia('(min-width:1121px)').addEventListener('change', e => { if (e.matches) toggle(false); });
   burger.onclick = () => toggle(); ovl.onclick = () => toggle(false);
   const desktop = () => matchMedia('(min-width:1121px)').matches;
   const closeDd = except => $$('.dd.open').forEach(d => { if (d !== except) { d.classList.remove('open'); $('button', d).setAttribute('aria-expanded', 'false'); } });

@@ -49,7 +49,7 @@
         </div>
         @endif
 
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+        <div class="g-2">
           <div>
             <label style="display:block;font-size:.85rem;font-weight:600;margin-bottom:.4rem">Nama Lengkap <span style="color:var(--gold)">*</span></label>
             <input type="text" name="nama" value="{{ old('nama') }}"
@@ -71,7 +71,7 @@
             placeholder="email@contoh.com (opsional)">
         </div>
 
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1rem">
+        <div class="g-2" style="margin-top:1rem">
           <div>
             <label style="display:block;font-size:.85rem;font-weight:600;margin-bottom:.4rem">Kategori <span style="color:var(--gold)">*</span></label>
             <select name="kategori" required
@@ -142,13 +142,13 @@
     {{-- TAB: LACAK ADUAN --}}
     <div id="panel-lacak" class="tab-panel" style="display:none">
       <form method="GET" action="{{ route('pengaduan.index') }}#lacak" style="display:flex;gap:.75rem;flex-wrap:wrap;margin-bottom:1.5rem">
-        <input type="text" name="kode" value="{{ request('kode') }}"
+        <input type="text" name="kode" value="{{ $kode }}"
           style="flex:1;min-width:200px;padding:.65rem .9rem;border:1.5px solid var(--g2);border-radius:10px;font-size:.9rem;background:#fff;outline:none"
           placeholder="Masukkan kode tiket (ADU-YYMMDD-NNNN)">
         <button type="submit" class="btn btn-gold">Cek Status</button>
       </form>
 
-      @if(request('kode'))
+      @if($kode)
         @if($lacak)
         <div style="background:#fff;border:1.5px solid var(--g2);border-radius:16px;padding:1.5rem">
           <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem">
@@ -186,7 +186,7 @@
         @else
         <div style="text-align:center;padding:2rem;background:#fff;border:1.5px solid var(--g2);border-radius:16px">
           <svg class="ic" viewBox="0 0 24 24" style="width:40px;height:40px;stroke:var(--mut);fill:none;stroke-width:1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <p style="color:var(--mut);margin-top:.75rem">Kode tiket <strong>{{ request('kode') }}</strong> tidak ditemukan.</p>
+          <p style="color:var(--mut);margin-top:.75rem">Kode tiket <strong>{{ $kode }}</strong> tidak ditemukan.</p>
         </div>
         @endif
       @else
@@ -207,7 +207,7 @@
       <p style="color:var(--gold);font-size:.8rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin-bottom:.3rem">Lokasi Kami</p>
       <h2>Kantor Desa</h2>
     </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start">
+    <div class="g-2" style="gap:2rem;align-items:start">
       <div>
         <div style="display:flex;flex-direction:column;gap:1rem">
           @if($desa->alamat ?? null)

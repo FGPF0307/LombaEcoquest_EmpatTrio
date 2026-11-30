@@ -52,7 +52,8 @@
 <x-page-hero title="Infografis Desa" sub="Data statistik kependudukan, kesehatan, pertanian, ekonomi, dan infrastruktur {{ $desa->nama_desa ?? '' }}" icon="chart" />
 
 {{-- Tab Bar --}}
-<div class="tabs-bar" role="tablist" style="position:sticky;top:72px;background:#fff;z-index:90;border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap">
+{{-- z-index harus di bawah header (60) supaya dropdown navbar tidak tertimpa bar tab ini --}}
+<div class="tabs-bar" role="tablist" style="position:sticky;top:72px;background:#fff;z-index:50;border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap">
   <div class="container" style="display:flex;gap:0">
     @foreach($tab as $key => $t)
     <button data-tab="{{ $key }}" role="tab" aria-selected="false" class="tab-btn">{{ $t['judul'] }}</button>

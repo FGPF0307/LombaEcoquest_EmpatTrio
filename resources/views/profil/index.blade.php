@@ -44,7 +44,7 @@
         @endif
       </div>
       <div class="admin-card" style="border-left:4px solid var(--g7)">
-        <table style="width:100%;border-collapse:collapse">
+        <table style="width:100%;border-collapse:collapse;min-width:0">
           <tbody>
             <tr><td style="padding:.5rem 0;width:130px;font-weight:600;color:var(--g9)">Nama Desa</td><td style="padding:.5rem 0">{{ $profil->nama_desa ?? '-' }}</td></tr>
             <tr style="border-top:1px solid var(--line)"><td style="padding:.5rem 0;font-weight:600;color:var(--g9)">Kecamatan</td><td style="padding:.5rem 0">{{ $profil->kecamatan ?? '-' }}</td></tr>
@@ -252,7 +252,7 @@
       <h2 style="margin:4px 0 0">Batas Wilayah</h2>
     </div>
     @if($batas->count())
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.25rem" class="reveal">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:1.25rem" class="reveal">{{-- 165px: 4 arah muat satu baris di layar sedang --}}
       @foreach($batas as $b)
       <div class="admin-card" style="text-align:center;border-top:3px solid var(--g7)">
         <div style="width:48px;height:48px;border-radius:14px;background:var(--g1);color:var(--g7);display:grid;place-items:center;margin:0 auto .75rem">

@@ -429,6 +429,12 @@ h3{line-height:1.25}
   .burger{display:flex}.hdr .btn-sm{display:none}
   .nav{position:fixed;top:0;right:0;bottom:0;width:min(86vw,350px);background:#fff;flex-direction:column;align-items:stretch;gap:4px;padding:84px 18px 24px;transform:translateX(105%);transition:.38s cubic-bezier(.2,.8,.2,1);box-shadow:var(--sh2);overflow-y:auto;z-index:70}
   .nav.open{transform:none}
+/* Panel menu HP: backdrop-filter / transform di .hdr membuat .nav (position:fixed) ikut terkurung setinggi header,
+   dan z-index .hdr (60) membuat panel tertutup overlay (65). Jadi di layar sempit blur dimatikan,
+   dan saat menu terbuka header dinaikkan di atas overlay. */
+.hdr{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(250,247,240,.98)}
+.hdr.menu-open{z-index:80;transform:none}
+.burger{position:relative;z-index:72}
   .nav>a,.dd>button{width:100%;padding:13px 16px;border-radius:14px;font-size:.95rem}.nav>a::after,.dd>button::after{display:none}
   .dd>button{justify-content:space-between}
   .dd-menu::before{display:none}
@@ -471,3 +477,10 @@ h3{line-height:1.25}
 .kolase-item--empty::after{display:none}
 .galeri-sub{margin:3rem 0 1.25rem;font-size:1.3rem}
 @media(max-width:768px){.kolase{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;grid-auto-rows:clamp(120px,32vw,190px)}}
+
+/* Grid 2 kolom yang otomatis jadi 1 kolom di HP (dulu inline style tanpa versi HP -> halaman melebar) */
+.g-side{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:2.5rem;align-items:start}
+.g-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+@media(max-width:760px){.g-side,.g-2{grid-template-columns:minmax(0,1fr)}}
+/* tabel lebar di halaman publik: geser ke samping di dalam kotaknya, bukan melebarkan halaman */
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
