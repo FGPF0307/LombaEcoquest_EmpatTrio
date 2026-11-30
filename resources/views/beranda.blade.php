@@ -155,7 +155,7 @@
 {{-- KABAR & AGENDA --}}
 <section class="section reveal">
   <div class="container">
-    <div style="display:grid;grid-template-columns:1fr 300px;gap:2.5rem;align-items:start">
+    <div class="g-side">
       <div>
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem">
           <h2 style="margin:0">Kabar Terkini</h2>

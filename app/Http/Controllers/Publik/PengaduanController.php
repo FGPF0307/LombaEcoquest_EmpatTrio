@@ -8,6 +8,7 @@ use App\Models\KontakPenting;
 use App\Models\Media;
 use App\Models\Pengaduan;
 use App\Models\Proyek;
+use App\Support\Filter;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
@@ -20,12 +21,13 @@ class PengaduanController extends Controller
 
         // lacak via ?kode=
         $lacak = null;
-        if ($request->filled('kode')) {
+        $kode  = Filter::teks('kode', 30);   // teks biasa saja (bukan array), maks 30 karakter
+        if ($kode) {
             $lacak = Pengaduan::with('tanggapan.admin')
-                ->where('kode_tiket', $request->kode)->first();
+                ->where('kode_tiket', $kode)->first();
         }
 
-        return view('pengaduan', compact('proyek', 'kontak', 'lacak'));
+        return view('pengaduan', compact('proyek', 'kontak', 'lacak', 'kode'));
     }
 
     public function store(StorePengaduanRequest $request)

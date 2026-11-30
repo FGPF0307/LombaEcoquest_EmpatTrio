@@ -134,6 +134,7 @@ class DatabaseSeeder extends Seeder
         $this->call(StatistikLengkapSeeder::class);
         $this->call(StatistikABDEISeeder::class);
         $this->call(OrganisasiSeeder::class);
+        $this->call(BatasWilayahSeeder::class);
 
         $apbdes = Apbdes::create(['tahun' => 2026, 'keterangan' => 'APBDes Desa Marga Mulya Tahun Anggaran 2026']);
 

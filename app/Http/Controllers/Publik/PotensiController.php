@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Publik;
 
 use App\Http\Controllers\Controller;
+use App\Support\Filter;
 use App\Models\Potensi;
 
 class PotensiController extends Controller
@@ -10,7 +11,7 @@ class PotensiController extends Controller
     public function index()
     {
         $potensi = Potensi::with('thumbnail')
-            ->when(request('tipe'), fn($q, $t) => $q->where('tipe', $t))
+            ->when(Filter::teks('tipe', 50), fn($q, $t) => $q->where('tipe', $t))
             ->orderByDesc('is_featured')->latest()->get();
 
         return view('potensi.index', compact('potensi'));
