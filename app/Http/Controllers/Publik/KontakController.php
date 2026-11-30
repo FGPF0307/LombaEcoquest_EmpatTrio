@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Publik;
 
 use App\Http\Controllers\Controller;
+use App\Support\Filter;
 use App\Models\Agenda;
 use App\Models\Dokumen;
 use App\Models\KontakPenting;
@@ -54,7 +55,7 @@ class KontakController extends Controller
     public function dokumen()
     {
         $dokumen = Dokumen::where('is_publik', true)
-            ->when(request('kategori'), fn($q, $k) => $q->where('kategori', $k))
+            ->when(Filter::teks('kategori', 50), fn($q, $k) => $q->where('kategori', $k))
             ->orderByDesc('tahun')->orderBy('judul')->paginate(15);
         return view('dokumen', compact('dokumen'));
     }

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Publik;
 
 use App\Http\Controllers\Controller;
+use App\Support\Filter;
 use App\Models\Umkm;
 
 class UmkmController extends Controller
@@ -10,8 +11,8 @@ class UmkmController extends Controller
     public function index()
     {
         $umkm = Umkm::with(['foto', 'media'])->where('is_aktif', true)
-            ->when(request('kategori'), fn($q, $k) => $q->where('kategori', $k))
-            ->when(request('q'), fn($q, $s) => $q->where('nama_usaha', 'like', "%$s%"))
+            ->when(Filter::teks('kategori', 50), fn($q, $k) => $q->where('kategori', $k))
+            ->when(Filter::teks('q'), fn($q, $s) => $q->where('nama_usaha', 'like', Filter::like($s)))
             ->get();
 
         return view('umkm.index', compact('umkm'));
